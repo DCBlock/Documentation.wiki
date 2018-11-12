@@ -15,20 +15,23 @@
 ***
 
 ## 개발 일정
-### PHASE1
-DigiCAP Caffe 주문/정산의 자동화 시스템 구축
+**PHASE1**
+> DigiCAP Caffe 주문/정산의 자동화 시스템 구축
 - 2018.11.12 ~ 2018.11.30 (Alpha Release)
 - 2018.12.01 ~ 2018.12.07 (Beta Release)
 - 2018.12.10 (Release)
 
-### PHASE2
-DC Token 사용을 위한 블록체인 구현하여 연동 확장
+**PHASE2**
+> DC Token 사용을 위한 블록체인 구현하여 연동 확장
 - 2019.03.30 (Release)
 
 ## 개발 멤버
-**클라이언트 .NET 어플리케이션 담당**
+**.NET 클라이언트 어플리케이션**
 * 정병옥
 
-**Restful API 및 Database 개발/운영 담당**
+**프론트앤드 웹 어플리케이션**
+* ???
+
+**백앤드 Restful API 및 Database 개발/운영**
 * 서상호
 * 신수홍
