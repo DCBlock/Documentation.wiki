@@ -6,7 +6,7 @@
 > DCBlock 관련된 모든 것을 다루는 DCBlock wiki 입니다.
 
 **Contents**
-- [Development Environment](https://github.com/dcblock/wiki/wiki/Home)
-- [Database Scheme](https://github.com/dcblock/wiki/wiki/Home)
-- [Restful API](https://github.com/dcblock/wiki/wiki/Home)
+- [Development Environment](https://github.com/dcblock/wiki/wiki/개발-환경)
+- [Database Scheme](https://github.com/dcblock/wiki/wiki/데이타베이스-정의)
+- [Restful API](https://github.com/dcblock/wiki/wiki/API-정의)
 
