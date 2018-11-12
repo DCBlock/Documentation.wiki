@@ -11,3 +11,22 @@
 - [데이타베이스 정의](https://github.com/dcblock/wiki/wiki/데이타베이스-정의)
 - [Restful API 정의](https://github.com/dcblock/wiki/wiki/Restful-API-정의)
 
+
+***
+
+## 개발 일정
+### PHASE1
+- 2018.11.12 ~ 2018.11.30
+- 2018.12.01 ~ 2018.12.04
+
+### PHASE2
+- 미정
+
+
+## 개발 멤버
+**클라이언트 .NET 어플리케이션 담당**
+* 정병옥
+
+**Restful API 및 Database 개발/운영 담당**
+* 서상호
+* 신수홍
