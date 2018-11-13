@@ -13,10 +13,10 @@ http://IP:PORT/api/
 ## API 목록
 * Cafe에서 필요한 API
   * [메뉴 목록 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
-  * 사용자 정보 조회 (RFID)
-  * 구매 요청(password 포함)
-  * 사용자 이용 내역 조회 (RFID)
-  * 구매 취소
+  * 사용자 정보 조회
+  * 사용자 이용 내역 조회
+  * 구매 요청
+  * 구매 취소 요청
 * 경영지원실용 백오피스 API
   * 사용자 등록 (RF CARD ID, Name, E-Mail)
   * 사용자 정보 업데이트(예를 들어 퇴사, RFID 변경 등)
@@ -37,7 +37,7 @@ GET /menus
 #### Response Example
 ```json
 {
-  "status": "200",
+  "status": 200,
   "message": "OK",
   "code": "",
   "menus": [
@@ -56,4 +56,48 @@ GET /menus
   ]
 }
 ```
+
+### 사용자 정보 조회
+사용자의 정보를 조회한다.
+```
+GET /users
+```
+#### Parameter
+필수 파라미터 중에 한개만 사용.
+
+**Name**|**Type**|**Description**
+--------|--------|---------------
+`rfid` | `string` | **필수**. 검색하려는 사용자의 rfid
+`email` | `string` | **필수**. 검색하려는 사용자의 email
+
+#### Example
+rfid가 ₩ABCSDF12345₩ 사용자를 조회하는 URL은 다음과 같다.
+```
+http://IP:PORT/api/users?rfid=ABCSDF12345
+```
+email이 hong@digicap.com 사용자를 조회하는 URL은 다음과 같다.
+```
+http://IP:PORT/api/users?email=hong@digicap.com
+```
+#### Response Example
+```json
+{
+  "status": 200,
+  "message": "OK",
+  "code": "",
+  "users": {
+    "name": "홍길동",
+    "email": "hong@digicap.com",
+    "password": "MTIzNDU2Nw==",
+    "company": "digicap",
+    "rfid": "123ASDFVDFE2"
+  }
+}
+```
+
+### 사용자 이용 내역 조회
+
+### 구매 요청
+
+### 구매 취소 요청
 
