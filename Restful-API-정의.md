@@ -26,3 +26,31 @@ http://IP:PORT/api/
   * 메뉴 삭제
  
 ### 메뉴 목록 조회
+카페에서 제공하는 모든 메뉴의 목록을 조회한다.
+```
+GET /menus
+```
+#### Parameter
+**Name**|**String**|**Description**
+----|------|-----------
+`category`|`int`|`10`, `20`
+#### Response Example
+```json
+{
+  "status": "200",
+  "message": "OK",
+  "code": ""
+  menus: [
+    "coffee(hot/iced)": [
+      {
+        "name": "americano",
+        "name_kor": "아메리카노",
+        "price": ""
+      },
+    ],
+    "non-coffee(hot/iced)": [
+    ]
+  ]
+}
+```
+
