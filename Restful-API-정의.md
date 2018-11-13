@@ -96,8 +96,16 @@ http://IP:PORT/api/users?email=hong@digicap.com
 ```
 
 ### 사용자 이용 내역 조회
+사용자의 구매 목록을 요청한다.
+```
+GET /users/purchases?rfid={}&email={}&q=
+```
 
 ### 구매 요청
+사용자의 구매를 요청한다.
+```
+POST /users/purchases
+```
 
 ### 구매 취소 요청
 사용자의 구매 정보를 취소한다.
