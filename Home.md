@@ -34,16 +34,16 @@
 
 **.NET 클라이언트 어플리케이션**
 
-* 정병옥
+* Luca Jung
 
 **프론트앤드 웹 어플리케이션 (백오피스)**
 
-* 이태호
+* Daniel Lee
 
 **백앤드 Restful API 및 Database 개발/운영**
 
-* 서상호
-* 신수홍
+* Caden Seo
+* Maison Shin
 
 **안드로이드 모바일 월렛**
 
