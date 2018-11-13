@@ -10,6 +10,7 @@
 - [기능 요구사항 정의](https://github.com/dcblock/wiki/wiki/기능-요구사항-정의)
 - [데이타베이스 정의](https://github.com/dcblock/wiki/wiki/데이타베이스-정의)
 - [Restful API 정의](https://github.com/dcblock/wiki/wiki/Restful-API-정의)
+- [토큰 보상 방안 기획](https://github.com/dcblock/wiki/wiki/토큰-보상-방안-기획)
 
 
 ***
