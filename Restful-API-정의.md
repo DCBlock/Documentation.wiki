@@ -100,4 +100,21 @@ http://IP:PORT/api/users?email=hong@digicap.com
 ### 구매 요청
 
 ### 구매 취소 요청
-
+사용자의 구매 정보를 취소한다.
+```
+PATCH /users/purchases/{receipt_id}
+```
+#### Parameter
+**Name**|**Type**|**Description**
+--------|--------|---------------
+`receipt_id` | `string` | **필수**. 구매 승인 시에 발급된 영수증 번호
+#### Response Example
+```json
+{
+  "status": 200,
+  "message": "OK",
+  "code": "",
+  "purchases": [
+  ]
+}
+```
