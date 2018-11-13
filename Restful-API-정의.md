@@ -39,17 +39,20 @@ GET /menus
 {
   "status": "200",
   "message": "OK",
-  "code": ""
-  menus: [
-    "coffee(hot/iced)": [
-      {
-        "name": "americano",
-        "name_kor": "아메리카노",
-        "price": ""
-      },
-    ],
-    "non-coffee(hot/iced)": [
-    ]
+  "code": "",
+  "menus": [
+    {
+      "coffee(hot/iced)": [
+        {
+          "id": "d00f7830-8420-4413-b6c5-2eea617b58b8",
+          "name": "americano",
+          "name_kor": "아메리카노",
+          "price": 2500,
+          "dc_digicap": 1500,
+          "dc_covision": 0
+        }
+      ]
+    }
   ]
 }
 ```
