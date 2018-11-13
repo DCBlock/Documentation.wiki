@@ -1,6 +1,18 @@
+## API Version
+* API Version은 Request Header에 Accept에 다음과 같이 설정한다.
+```
+Accept: application/vnd.digicap.v1+json
+```
+
+## API 공통
+* API URL 구조는 IP:PORT/api/{상세URL} 이다.
+```
+http://IP:PORT/api/
+```
+
 ## API 목록
 * Cafe에서 필요한 API
-  * 전체 메뉴 목록 가져오기
+  * [메뉴 목록 조회](https://github.com/dcblock/wiki/wiki/Restful-API-정의/#메뉴-목록-조회)
   * 사용자 정보 조회 (RFID)
   * 구매 요청(password 포함)
   * 사용자 이용 내역 조회 (RFID)
@@ -12,4 +24,5 @@
   * 카테고리 삭제
   * 메뉴 등록, 업데이트
   * 메뉴 삭제
-  
+ 
+### 메뉴 목록 조회
