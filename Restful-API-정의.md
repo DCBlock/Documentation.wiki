@@ -12,7 +12,7 @@ http://IP:PORT/api/
 
 ## API 목록
 * Cafe에서 필요한 API
-  * [메뉴 목록 조회](https://github.com/dcblock/wiki/wiki/Restful-API-정의/#메뉴-목록-조회)
+  * [메뉴 목록 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
   * 사용자 정보 조회 (RFID)
   * 구매 요청(password 포함)
   * 사용자 이용 내역 조회 (RFID)
