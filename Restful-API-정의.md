@@ -107,7 +107,7 @@ http://IP:PORT/api/caffe/users?email=hong@digicap.com
 ### 영수증 번호 요청
 구매를 위한 영수증 번호를 요청한다. 
 ```
-POST /purchases/receipt
+POST /purchases/receipt/id
 ```
 
 #### Request Body
