@@ -104,6 +104,26 @@ http://IP:PORT/api/caffe/users?email=hong@digicap.com
 }
 ```
 
+### 영수증 번호 요청
+구매를 위한 영수증 번호를 요청한다. 
+```
+POST /purchases/receipt
+```
+
+#### Request Body
+```json
+{
+  "rfid": Hash(1234567890)
+}
+```
+#### Response Body
+```
+{
+  "receipt_id": "0001",
+  "date": "2018-11-12"
+}
+```
+
 ### 사용자 이용 내역 조회
 사용자의 구매 목록을 요청한다.
 ```
