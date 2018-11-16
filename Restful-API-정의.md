@@ -5,9 +5,9 @@ Accept: application/vnd.digicap.v1+json
 ```
 
 ## API URL 구조
-* API URL 구조는 IP:PORT/api/{상세URL} 이다.
+* Caffe Server API URL 구조는 IP:PORT/api/caffe/{상세URL} 이다.
 ```
-http://IP:PORT/api/
+http://IP:PORT/api/caffe
 ```
 
 ## API 에러
@@ -57,7 +57,8 @@ Name|Type|Description
 {
   "coffee": [
     {
-      "code": "d00f7830-8420-4413-b6c5-2eea617b58b8",
+      "category": 100,
+      "code": 1,
       "name_eng": "americano",
       "name_kor": "아메리카노",
       "price": 2500,
@@ -79,30 +80,26 @@ GET /users
 **Name**|**Type**|**Description**
 --------|--------|---------------
 `rfid` | `string` | **필수**. 검색하려는 사용자의 rfid
-`email` | `string` | **필수**. 검색하려는 사용자의 email
+~`email`~ | ~`string`~ | ~**필수**. 검색하려는 사용자의 email~
 
 #### Example
-rfid가 ₩ABCSDF12345₩ 사용자를 조회하는 URL은 다음과 같다.
+rfid가 `1234567890` 사용자를 조회하는 URL은 다음과 같다.
 ```
-http://IP:PORT/api/users?rfid=ABCSDF12345
+http://IP:PORT/api/caffe/users?rfid=Hash(1234567890)
 ```
 email이 hong@digicap.com 사용자를 조회하는 URL은 다음과 같다.
 ```
-http://IP:PORT/api/users?email=hong@digicap.com
+http://IP:PORT/api/caffe/users?email=hong@digicap.com
 ```
 #### Response Example
 ```json
 {
-  "status": 200,
-  "message": "OK",
-  "code": "",
-  "users": {
-    "name": "홍길동",
-    "email": "hong@digicap.com",
-    "password": "MTIzNDU2Nw==",
-    "company": "digicap",
-    "rfid": "123ASDFVDFE2"
-  }
+  "index": 7,
+  "name": "홍길동",
+  "email": "hong@digicap.com",
+  "company": "digicap",
+  "rfid": Hash(1234567890),
+  "leave": false
 }
 ```
 
@@ -130,9 +127,6 @@ PATCH /users/purchases/{receipt_id}
 #### Response Example
 ```json
 {
-  "status": 200,
-  "message": "OK",
-  "code": "",
   "purchases": [
   ]
 }
