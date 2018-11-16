@@ -120,6 +120,7 @@ POST /purchases/receipt/id
 ```
 {
   "receipt_id": "0001",
+  "name": "홍길동",
   "date": "2018-11-12"
 }
 ```
