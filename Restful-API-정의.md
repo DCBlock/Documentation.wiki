@@ -4,10 +4,27 @@
 Accept: application/vnd.digicap.v1+json
 ```
 
-## API 공통
+## API URL 구조
 * API URL 구조는 IP:PORT/api/{상세URL} 이다.
 ```
 http://IP:PORT/api/
+```
+
+## API 에러
+* 제공하는 모든 API의 HTTP Status 200이면 성공이다. 
+* API의 Response Http Status가 200이면 각각의 API에서 정의된 응답이 json 형태로 전달된다.
+* Http Status 200을 제외한 3xx, 4xx, 5xx 에러는 아래와 같이 전달된다.
+
+Name  |type  |Description
+------|------|-----------
+code  |int   |Reservd. 서버 확장에 필요하면 사용. 현재는 HTTP STATUS가 전달됨. 
+reason|string|에러 이유.
+
+```json
+{
+    "code": 500,
+    "reason": "unknown exception"
+}
 ```
 
 ## API 목록
@@ -30,28 +47,22 @@ http://IP:PORT/api/
 ```
 GET /menus
 ```
+
 #### Parameter
-**Name**|**String**|**Description**
-----|------|-----------
-`category`|`int`|`10`, `20`
+Name|Type|Description
+----|------|----------- 
+
 #### Response Example
 ```json
 {
-  "status": 200,
-  "message": "OK",
-  "code": "",
-  "menus": [
+  "coffee": [
     {
-      "coffee(hot/iced)": [
-        {
-          "id": "d00f7830-8420-4413-b6c5-2eea617b58b8",
-          "name": "americano",
-          "name_kor": "아메리카노",
-          "price": 2500,
-          "dc_digicap": 1500,
-          "dc_covision": 0
-        }
-      ]
+      "code": "d00f7830-8420-4413-b6c5-2eea617b58b8",
+      "name_eng": "americano",
+      "name_kor": "아메리카노",
+      "price": 2500,
+      "dc_digicap": 1500,
+      "dc_covision": 0
     }
   ]
 }
