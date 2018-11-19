@@ -36,7 +36,7 @@ reason|string|에러 이유.
   * [구매 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD)
   * [구매 취소 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD)
   * [구매 취소 승인]
-* 경영지원실용 백오피스 API
+* Admin API
   * 관리자 등록
   * 관리자 정보 관리
   * 사용자 등록
