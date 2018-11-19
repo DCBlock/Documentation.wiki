@@ -56,12 +56,41 @@ Name|Type|Description
 #### Response Example
 ```json
 {
-  "coffee": [
+  "Coffee": [
     {
       "category": 100,
       "code": 1,
       "name_eng": "americano",
       "name_kor": "아메리카노",
+      "price": 2500,
+      "dc_digicap": 1500,
+      "dc_covision": 0
+    },
+    {
+      "category": 100,
+      "code": 1,
+      "name_eng": "latte",
+      "name_kor": "라떼",
+      "price": 2500,
+      "dc_digicap": 1500,
+      "dc_covision": 0
+    }
+  ],
+  "Tea": [
+    {
+      "category": 100,
+      "code": 1,
+      "name_eng": "Green Tea",
+      "name_kor": "녹차",
+      "price": 2500,
+      "dc_digicap": 1500,
+      "dc_covision": 0
+    },
+    {
+      "category": 100,
+      "code": 1,
+      "name_eng": "Luisbos",
+      "name_kor": "루이보스",
       "price": 2500,
       "dc_digicap": 1500,
       "dc_covision": 0
