@@ -80,8 +80,8 @@ GET /users
 
 **Name**|**Type**|**Description**
 --------|--------|---------------
-`rfid` | `string` | **필수**. 검색하려는 사용자의 rfid
-~`email`~ | ~`string`~ | ~**필수**. 검색하려는 사용자의 email~
+`rfid` | string | **필수**. 검색하려는 사용자의 rfid
+`email` | string | **필수**. 검색하려는 사용자의 email
 
 #### Example
 rfid가 `1234567890` 사용자를 조회하는 URL은 다음과 같다.
@@ -99,7 +99,7 @@ http://IP:PORT/api/caffe/users?email=hong@digicap.com
   "name": "홍길동",
   "email": "hong@digicap.com",
   "company": "digicap",
-  "rfid": Hash(1234567890),
+  ~"rfid": Hash(1234567890),~
   "leave": false
 }
 ```
