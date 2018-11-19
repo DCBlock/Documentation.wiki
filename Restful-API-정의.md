@@ -49,7 +49,7 @@ reason|string|에러 이유
   * 관리자 정보 관리
   * 사용자 등록
   * 사용자 정보 관리
-  * [사용자 정보 조회] (https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C) 
+  * [사용자 정보 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C) 
 
 ***
 ### 메뉴 목록 조회
