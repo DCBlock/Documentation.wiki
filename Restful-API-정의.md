@@ -166,16 +166,16 @@ POST /purchases/purchase
 ### 구매 취소 요청
 요청한 구매에 대해 취소를 요청한다.
 ```
-PATCH /users/purchases/{receipt_id}
+PATCH /purchases/purchase/{receipt_id}/cancel
 ```
 #### Parameter
 Name       |Type   |Description
 -----------|-------|-----------------------------------
-receipt_id |string | **필수**. 구매 승인 시에 발급된 영수증 번호
+receipt_id |string | **필수**. 영수증 id
 #### Response Body
 ```json
 {
-  "purchases": [
+  "purchase_cancels": [
     {
       "category": 100,
       "code": 1,
@@ -202,6 +202,44 @@ receipt_id |string | **필수**. 구매 승인 시에 발급된 영수증 번호
 ```
 GET /purchases/users?rfid=1234567890&q="검색조건이들어갈예정"
 ```
+ 
+***
+### 구매 취소 승인(백오피스에서만 가능)
+사용자가 구매 취소를 요청에 대해 승인한다. 
+```
+PATCH /purchases/purchase/{receipt_id}/cancel/approval
+```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+receipt_id |string | **필수**. 영수증 id
+#### Response Body
+```json
+{
+  "purchase_canceleds": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "opt_type": 0,
+      "opt_size": 0,
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "opt_type": 1,
+      "opt_size": 0,
+      "count": 1
+    }
+  ]
+}
+```
+
+***
+### 구매 취소 요청한 목록 조회
+필요하지 하지 않을까?
 
 ***
 ### 사용자 정보 조회
