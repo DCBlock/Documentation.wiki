@@ -1,3 +1,4 @@
+
 ## API Version
 * API Version은 Request Header에 Accept에 다음과 같이 설정한다.
 ```
@@ -17,8 +18,8 @@ http://IP:PORT/api/caffe
 
 Name  |type  |Description
 ------|------|-----------
-code  |int   |Reservd. 서버 확장에 필요하면 사용. 현재는 HTTP STATUS가 전달됨. 
-reason|string|에러 이유.
+code  |int   |Reservd. 확장이 필요하면 사용, 현재는 HTTP STATUS가 전달 
+reason|string|에러 이유
 
 ```json
 {
@@ -28,20 +29,29 @@ reason|string|에러 이유.
 ```
 
 ## API 목록
-* Cafe에서 필요한 API
+* Caffe(키오스크)에서 필요한 API
   * [메뉴 목록 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
-  * [사용자 정보 조회-admin api server에서 개발](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C)
   * [영수증 번호 요청](http://github.com/dcblock/wiki/wiki/)
-  * [사용자 이용 내역 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%B4%EC%9A%A9-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C)
   * [구매 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD)
   * [구매 취소 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD)
-  * [구매 취소 승인]
+  * [구매 이용 내역 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%B4%EC%9A%A9-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C)
+* 백오피스에서 필요한 Caffe API
+  * 카테고리 조회
+  * 카테고리 삭제
+  * 카테고리 추가
+  * 카테고리 업데이트
+  * 메뉴 삭제
+  * 메뉴 추가
+  * 메뉴 업데이트
+  * 구매 취소 승인
 * Admin API
   * 관리자 등록
   * 관리자 정보 관리
   * 사용자 등록
   * 사용자 정보 관리
+  * [사용자 정보 조회] (https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C) 
 
+***
 ### 메뉴 목록 조회
 카페에서 제공하는 모든 메뉴의 목록을 조회한다.
 ```
@@ -98,6 +108,107 @@ Name|Type|Description
 }
 ```
 
+***
+### 영수증 번호 요청
+구매를 위한 영수증 번호를 요청한다. 
+```
+POST /purchases/receipt/id
+```
+#### Request Body
+```json
+{
+  "rfid": "1234567890" // Hash()는 적용예정
+}
+```
+#### Response Body
+```json
+{
+  "receipt_id": "0001",
+  "name": "홍길동",
+  "date": "2018-11-12T14:30:20"
+}
+```
+
+***
+### 구매 요청
+ 구매를 요청한다.
+```
+POST /purchases/purchase
+```
+#### Request Body
+```json
+{
+  "receipt_id": "0001",
+  "purchases": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "opt_type": 0,
+      "opt_size": 0,
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "opt_type": 1,
+      "opt_size": 0,
+      "count": 1
+    }
+  ]
+}
+```
+#### Response Body
+```json
+{
+  "receipt_id": "0001",
+  "purchased_date": "2018-11-12T13:12:12"
+}
+```
+
+***
+### 구매 취소 요청
+요청한 구매에 대해 취소를 요청한다.
+```
+PATCH /users/purchases/{receipt_id}
+```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+receipt_id |string | **필수**. 구매 승인 시에 발급된 영수증 번호
+#### Response Body
+```json
+{
+  "purchases": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "opt_type": 0,
+      "opt_size": 0,
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "opt_type": 1,
+      "opt_size": 0,
+      "count": 1
+    }
+  ]
+}
+```
+
+***
+### 사용자 이용 내역 조회
+사용자의 구매 목록을 요청한다.
+```
+GET /purchases/users?rfid=1234567890&q="검색조건이들어갈예정"
+```
+
+***
 ### 사용자 정보 조회
 사용자의 정보를 조회한다.
 ```
@@ -116,7 +227,7 @@ rfid가 `1234567890` 사용자를 조회하는 URL은 다음과 같다.
 ```
 http://IP:PORT/api/caffe/users?rfid=Hash(1234567890)
 ```
-email이 hong@digicap.com 사용자를 조회하는 URL은 다음과 같다.
+email이 `hong@digicap.com` 사용자를 조회하는 URL은 다음과 같다.
 ```
 http://IP:PORT/api/caffe/users?email=hong@digicap.com
 ```
@@ -127,57 +238,6 @@ http://IP:PORT/api/caffe/users?email=hong@digicap.com
   "name": "홍길동",
   "email": "hong@digicap.com",
   "company": "digicap",
-  ~"rfid": Hash(1234567890),~
   "leave": false
-}
-```
-
-### 영수증 번호 요청
-구매를 위한 영수증 번호를 요청한다. 
-```
-POST /purchases/receipt/id
-```
-
-#### Request Body
-```json
-{
-  "rfid": Hash(1234567890)
-}
-```
-#### Response Body
-```
-{
-  "receipt_id": "0001",
-  "name": "홍길동",
-  "date": "2018-11-12"
-}
-```
-
-### 사용자 이용 내역 조회
-사용자의 구매 목록을 요청한다.
-```
-GET /users/purchases?rfid={}&email={}&q=
-```
-
-### 구매 요청
-사용자의 구매를 요청한다.
-```
-POST /users/purchases
-```
-
-### 구매 취소 요청
-사용자의 구매 정보를 취소한다.
-```
-PATCH /users/purchases/{receipt_id}
-```
-#### Parameter
-**Name**|**Type**|**Description**
---------|--------|---------------
-`receipt_id` | `string` | **필수**. 구매 승인 시에 발급된 영수증 번호
-#### Response Example
-```json
-{
-  "purchases": [
-  ]
 }
 ```
