@@ -35,6 +35,7 @@ reason|string|에러 이유.
   * [사용자 이용 내역 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%B4%EC%9A%A9-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C)
   * [구매 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD)
   * [구매 취소 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD)
+  * [구매 취소 승인]
 * 경영지원실용 백오피스 API
   * [카테고리 목록 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
   * [카테고리 등록, 업데이트](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%93%B1%EB%A1%9D-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8)
