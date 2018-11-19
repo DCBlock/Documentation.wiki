@@ -57,11 +57,6 @@ reason|string|에러 이유
 ```
 GET /menus
 ```
-
-#### Parameter
-Name|Type|Description
-----|------|----------- 
-
 #### Response Example
 ```json
 {
