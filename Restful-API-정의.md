@@ -60,8 +60,8 @@ Name|Type|Description
     {
       "category": 100,
       "code": 1,
-      "name_eng": "americano",
-      "name_kor": "아메리카노",
+      "name_en": "americano",
+      "name_kr": "아메리카노",
       "price": 2500,
       "dc_digicap": 1500,
       "dc_covision": 0
@@ -69,8 +69,8 @@ Name|Type|Description
     {
       "category": 100,
       "code": 1,
-      "name_eng": "latte",
-      "name_kor": "라떼",
+      "name_en": "latte",
+      "name_kr": "라떼",
       "price": 2500,
       "dc_digicap": 1500,
       "dc_covision": 0
@@ -80,8 +80,8 @@ Name|Type|Description
     {
       "category": 100,
       "code": 1,
-      "name_eng": "Green Tea",
-      "name_kor": "녹차",
+      "name_en": "Green Tea",
+      "name_kr": "녹차",
       "price": 2500,
       "dc_digicap": 1500,
       "dc_covision": 0
@@ -89,8 +89,8 @@ Name|Type|Description
     {
       "category": 100,
       "code": 1,
-      "name_eng": "Luisbos",
-      "name_kor": "루이보스",
+      "name_en": "Luisbos",
+      "name_kr": "루이보스",
       "price": 2500,
       "dc_digicap": 1500,
       "dc_covision": 0
