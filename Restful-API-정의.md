@@ -125,7 +125,7 @@ POST /purchases/receipt/id
 {
   "receipt_id": "0001",
   "name": "홍길동",
-  "date": "2018-11-12T14:30:20"
+  "date": "2018-11-12T14:30:20+0900"
 }
 ```
 
@@ -163,7 +163,7 @@ POST /purchases/purchase
 ```json
 {
   "receipt_id": "0001",
-  "purchased_date": "2018-11-12T13:12:12"
+  "purchased_date": "2018-11-12T13:12:12+0900"
 }
 ```
 
