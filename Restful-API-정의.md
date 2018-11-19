@@ -192,7 +192,7 @@ GET /categories
 Name|Type|Description
 ----|------|----------- 
 
-#### Response Example
+#### Response Body
 ```json
 {
   "Category" : [ {
@@ -245,4 +245,23 @@ POST /categories
   "code" : 200,
   "reason" : "success"
 }
+```
+### 카테고리 목록 삭제
+카테고리 목록을 삭제한다.
+주의 카테고리 목록 삭제시, 해당하는 메뉴도 함께 삭제.
+```
+DELETE /categories/{code}
+```
+#### Parameter
+Name|Type|Description
+----|------|----------- 
+
+#### Response Body
+```json
+```
+{
+  "code" : 200,
+  "reason" : "success"
+}
+```
 ```
