@@ -36,13 +36,14 @@ reason|string|에러 이유.
   * [구매 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD)
   * [구매 취소 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD)
 * 경영지원실용 백오피스 API
-  * 사용자 등록 (RF CARD ID, Name, E-Mail)
-  * 사용자 정보 업데이트(예를 들어 퇴사, RFID 변경 등)
+  * 카테고리 목록 조회
   * 카테고리 등록, 업데이트
   * 카테고리 삭제
   * 메뉴 등록, 업데이트
   * 메뉴 삭제
- 
+  * 사용자 등록 (RF CARD ID, Name, E-Mail)
+  * 사용자 정보 업데이트(예를 들어 퇴사, RFID 변경 등)
+
 ### 메뉴 목록 조회
 카페에서 제공하는 모든 메뉴의 목록을 조회한다.
 ```
@@ -180,5 +181,68 @@ PATCH /users/purchases/{receipt_id}
 {
   "purchases": [
   ]
+}
+```
+### 카테고리 목록 조회
+카테고리 목록을 조회한다.
+```
+GET /categories
+```
+#### Parameter
+Name|Type|Description
+----|------|----------- 
+
+#### Response Example
+```json
+{
+  "Category" : [ {
+    "name" : "Coffee",
+    "no" : 0,
+    "code" : 100
+  }, {
+    "name" : "Tea",
+    "no" : 0,
+    "code" : 200
+  }, {
+    "name" : "Drink",
+    "no" : 0,
+    "code" : 300
+  } ]
+}
+```
+### 카테고리 등록, 업데이트
+카테고리 등록 및 업데이트를 수행한다.
+
+```
+POST /categories
+```
+
+#### Request Body
+```json
+{
+  "Category" : [ {
+    "name" : "Coffee",
+    "no" : 1,
+    "code" : 100
+  }, {
+    "name" : "Tea",
+    "no" : 2,
+    "code" : 200
+  }, {
+    "name" : "Drink",
+    "no" : 3,
+    "code" : 300
+  }, {
+    "name" : "Ade",
+    "no" : 4,
+    "code" : 400
+  } ]
+}
+```
+#### Response Body
+```
+{
+  "code" : 200,
+  "reason" : "success"
 }
 ```
