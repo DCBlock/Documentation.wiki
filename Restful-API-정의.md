@@ -275,3 +275,41 @@ http://IP:PORT/api/caffe/users?email=hong@digicap.com
   "leave": false
 }
 ```
+***
+### Admin API 작성중
+### 관리자 등록
+```
+POST /api/admin
+{
+  "id" : "admin",
+  "password" : "aaaaaaaa",
+  "name" : "Admin",
+  "email" : "admin@digicaps.com",
+  "company" : "DigiCAP",
+  "permission" : 1
+}
+```
+### 관리자 정보관리
+```
+GET /api/admin
+{
+ "Admin" : [
+    {
+      "id" : "admin",
+      "password" : "aaaaaaaa",
+      "name" : "Admin",
+      "email" : "admin@digicaps.com",
+      "company" : "DigiCAP",
+      "permission" : 1
+    }, 
+    {
+      "id" : "manager",
+      "password" : "bbbbbbbb",
+      "name" : "Manager",
+      "email" : "admin@digicaps.com",
+      "company" : "DigiCAP",
+      "permission" : 2
+    }, 
+  ]
+}
+```
