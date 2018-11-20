@@ -295,6 +295,7 @@ GET /api/admin
 {
  "Admin" : [
     {
+      "index" : 1
       "id" : "admin",
       "password" : "aaaaaaaa",
       "name" : "Admin",
@@ -303,6 +304,7 @@ GET /api/admin
       "permission" : 1
     }, 
     {
+      "index" : 2
       "id" : "manager",
       "password" : "bbbbbbbb",
       "name" : "Manager",
@@ -312,4 +314,22 @@ GET /api/admin
     }, 
   ]
 }
+```
+### 관리자 정보 수정
+```
+> 해당 인덱스의 관리자 정보 전체 수정
+PUT /api/admin/{index}
+{
+  "index" : 1
+  "id" : "admin",
+  "password" : "cccccccc",
+  "name" : "Han",
+  "email" : "boss@digicaps.com",
+  "company" : "DigiCAP",
+  "permission" : 1
+}
+```
+```
+### 사용자 등록
+> 관리자 등록과 같은 방법으로 처리 예정
 ```
