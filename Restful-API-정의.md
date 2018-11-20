@@ -157,7 +157,9 @@ POST /purchases/purchase/receipt/{receipt_id}
 ```json
 {
   "receipt_id": "0001",
-  "purchased_date": "2018-11-12T13:12:12+0900"
+  "purchased_date": "2018-11-12T13:12:12+0900",
+  "total_price": 25000,
+  "total_dc_price": 15000
 }
 ```
 
