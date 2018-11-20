@@ -107,7 +107,7 @@ GET /menus
 ### 영수증 번호 요청
 구매를 위한 영수증 번호를 요청한다. 
 ```
-POST /purchases/receipt/id
+POST /purchases/purchase/receipt/id
 ```
 #### Request Body
 ```json
@@ -128,12 +128,11 @@ POST /purchases/receipt/id
 ### 구매 요청
  구매를 요청한다.
 ```
-POST /purchases/purchase
+POST /purchases/purchase/receipt/{receipt_id}
 ```
 #### Request Body
 ```json
 {
-  "receipt_id": "0001",
   "purchases": [
     {
       "category": 100,
@@ -166,7 +165,7 @@ POST /purchases/purchase
 ### 구매 취소 요청
 요청한 구매에 대해 취소를 요청한다.
 ```
-PATCH /purchases/purchase/{receipt_id}/cancel
+PATCH /purchases/purchase/receipt/{receipt_id}/cancel
 ```
 #### Parameter
 Name       |Type   |Description
@@ -207,7 +206,7 @@ GET /purchases/users?rfid=1234567890&q="검색조건이들어갈예정"
 ### 구매 취소 승인(백오피스에서만 가능)
 사용자가 구매 취소를 요청에 대해 승인한다. 
 ```
-PATCH /purchases/purchase/{receipt_id}/cancel/approval
+PATCH /purchases/purchase/receipt/{receipt_id}/cancel-approval
 ```
 #### Parameter
 Name       |Type   |Description
@@ -252,7 +251,7 @@ GET /users
 
 **Name**|**Type**|**Description**
 --------|--------|---------------
-`rfid` | string | **필수**. 검색하려는 사용자의 rfid
+`rfid`  | string | **필수**. 검색하려는 사용자의 rfid
 `email` | string | **필수**. 검색하려는 사용자의 email
 
 #### Example
