@@ -43,7 +43,7 @@ reason|string|에러 이유
   * 메뉴 삭제
   * 메뉴 추가
   * 메뉴 업데이트
-  * 구매 취소 승인 `PATCH /purchases/purchase/receipt/{receipt_id}/cancel-approval` ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [구매 취소 승인](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%8A%B9%EC%9D%B8%EB%B0%B1%EC%98%A4%ED%94%BC%EC%8A%A4%EC%97%90%EC%84%9C%EB%A7%8C-%EA%B0%80%EB%8A%A5) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
 * Admin API
   * 관리자 등록
   * 관리자 정보 관리
