@@ -36,7 +36,7 @@ reason|string|에러 이유
   * [구매 취소 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 이용 내역 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%B4%EC%9A%A9-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C) `GET /api/caffe/purchases/users?rfid=1234567890&q="검색조건이들어갈예정"`
 * 백오피스에서 필요한 Caffe API
-  * [카테고리 조회](https://github.com/dcblock/wiki/wiki/Restful-API-정의/#카테고리-목록-조회) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [카테고리 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * 카테고리 삭제
   * 카테고리 추가
   * 카테고리 업데이트
