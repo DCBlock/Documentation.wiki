@@ -36,7 +36,7 @@ reason|string|에러 이유
   * [구매 취소 요청](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 이용 내역 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%B4%EC%9A%A9-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C) `GET /api/caffe/purchases/users?rfid=1234567890&q="검색조건이들어갈예정"`
 * 백오피스에서 필요한 Caffe API
-  * 카테고리 조회
+  * [카테고리 조회](https://github.com/dcblock/wiki/wiki/Restful-API-정의/#카테고리-목록-조회) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * 카테고리 삭제
   * 카테고리 추가
   * 카테고리 업데이트
@@ -274,6 +274,33 @@ http://IP:PORT/api/caffe/users?email=hong@digicap.com
   "leave": false
 }
 ```
+
+### 카테고리 목록 조회
+카페에서 제공하는 카테고리 목록을 조회한다.
+```
+GET /categories
+```
+#### Response Example
+```json
+[
+    {
+        "name": "Coffee",
+        "order": 0,
+        "code": 100
+    },
+    {
+        "name": "Tea",
+        "order": 1,
+        "code": 200
+    },
+    {
+        "name": "Drink",
+        "order": 2,
+        "code": 300
+    }
+]
+```
+
 ***
 ### Admin API 작성중
 ### 관리자 등록
