@@ -355,7 +355,25 @@ PUT /api/admin/{index}
   "permission" : 1
 }
 ```
+
 ```
 ### 사용자 등록
-> 관리자 등록과 같은 방법으로 처리 예정
+ > 관리자 등록과 같은 방법으로 처리 예정
+```
+
+```
+### Admin API List
+* 관리자 로그인 : POST /api/login
+ > RequestBody : id, password
+* 관리자 정보 획득 : GET /api/admin/{id}
+* 관리자 정보 리스트 : GET /api/admin
+* 관리자 정보 등록 : POST /api/admin
+* 관리자 정보 수정 : PATCH /api/admin/{id}
+
+* 회원 정보 획득 : GET /api/users
+ > Parameter : rfid, email
+
+* 회원 정보 리스트 : GET /api/users/{paging}
+* 회원 정보 등록 : POST /api/users
+* 회원 정보 수정 : PATCH /api/users/{index}
 ```
