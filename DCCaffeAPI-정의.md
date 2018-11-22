@@ -39,7 +39,7 @@ reason|string|에러 이유
 * 백오피스에서 필요한 Caffe API
   * [카테고리 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * 카테고리 삭제
-  * 카테고리 추가
+  * [카테고리 추가](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%B6%94%EA%B0%80)
   * 카테고리 수정
   * [메뉴 삭제](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%82%AD%EC%A0%9C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [메뉴 추가](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%B6%94%EA%B0%80) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
@@ -265,6 +265,8 @@ http://IP:PORT/api/caffe/users?email=hong@digicap.com
 }
 ```
 
+***
+
 ### 카테고리 목록 조회
 카페에서 제공하는 카테고리 목록을 조회한다.
 ```
@@ -291,6 +293,8 @@ GET /categories
 ]
 ```
 
+***
+
 ### 구매목록 URI 생성 요청
 카페에서 제공하는 카테고리 목록을 조회한다.
 ```
@@ -308,6 +312,8 @@ POST /purchases/tokens/purchased
   "uri": "http://10.1.103.12:8080/api/caffe/purchases/purchased/users/1234567890123456789123456789"
 }
 ```
+
+***
 
 ### 카테고리 추가   
 카테고리를 추가한다.
@@ -329,6 +335,8 @@ POST /categories
 }
 ```
 
+***
+
 ### 메뉴 삭제   
 카페에서 제공하는 메뉴를 삭제한다.
 ```
@@ -338,6 +346,8 @@ DELETE /menus/{category}/{code}
 ```json
 {}
 ```
+
+***
 
 ### 메뉴 추가   
 카페에서 제공하는 메뉴를 추가한다.
@@ -357,7 +367,6 @@ POST /menus
   "opt_size": 0
 }
 ```
-
 #### Response Body
 ```json
 {
