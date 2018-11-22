@@ -319,3 +319,38 @@ DELETE /menus/{category}/{code}
 ```json
 {}
 ```
+
+### 메뉴 추가   
+카페에서 제공하는 메뉴를 추가한다.
+```
+POST /menus
+```
+#### Request Body
+```json
+{
+  "category": 100,
+  "name_kr": "에스프레소",
+  "name_en": "espreso",
+  "price": 2500,
+  "dc_digicap": 0,
+  "dc_covision": 0,
+  "opt_type": 0,
+  "opt_size": 0
+}
+```
+
+#### Response Body
+```json
+{
+  "category": 100,
+  "code": 24,
+  "order": 9,
+  "name_kr": "에스프레소",
+  "name_en": "espreso",
+  "price": 2500,
+  "dc_digicap": 0,
+  "dc_covision": 0,
+  "opt_type": 0,
+  "opt_size": 0
+}
+```
