@@ -321,6 +321,40 @@ POST /purchases/tokens/purchased
 }
 ```
 
+### 메뉴 삭제   
+카페에서 제공하는 메뉴를 삭제한다.
+```
+DELETE /menus
+```
+#### Request Body
+```json
+[
+  {
+    "category": 12,
+    "code": 11
+  },
+  {
+    "category": 700,
+    "code": 4
+  }
+]
+```
+
+#### Response Body
+```json
+// 성공 경우
+[]
+```
+
+```json
+// 삭제 실패 항목만 전달
+[
+  {
+    "category": 12,
+    "code": 11
+  }
+]
+```
 ***
 ### Admin API 작성중
 ### 관리자 등록
