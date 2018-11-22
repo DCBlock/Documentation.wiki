@@ -389,11 +389,12 @@ PUT /api/admin/{index}
 * 관리자 정보 리스트 : GET /api/admin
 * 관리자 정보 등록 : POST /api/admin
 * 관리자 정보 수정 : PATCH /api/admin/{id}
+* 관리자 정보 삭제 : DELETE /api/admin/{id}
 
 * 회원 정보 획득 : GET /api/users
  > Parameter : rfid, email
-
 * 회원 정보 리스트 : GET /api/users/{paging}
 * 회원 정보 등록 : POST /api/users
 * 회원 정보 수정 : PATCH /api/users/{index}
+* 회원 정보 삭제 : DELETE /api/users/{index}
 ```
