@@ -1,5 +1,36 @@
-### API 목록
+## API Version
+* API Version은 Request Header에 Accept에 다음과 같이 설정한다.
+```
+Accept: application/vnd.digicap.v1+json
+```
+
+## API URL 구조
+* Caffe Server API URL 구조는 IP:PORT/api/caffe/{상세URL} 이다.
+```
+http://IP:PORT/api/caffe
+```
+
+## API 에러
+* 제공하는 모든 API의 HTTP Status 200이면 성공이다. 
+* API의 Response Http Status가 200이면 각각의 API에서 정의된 응답이 json 형태로 전달된다.
+* Http Status 200을 제외한 3xx, 4xx, 5xx 에러는 아래와 같이 전달된다.
+
+Name  |type  |Description
+------|------|-----------
+code  |int   |Reservd. 확장이 필요하면 사용, 현재는 HTTP STATUS가 전달 
+reason|string|에러 이유
+
+```json
+{
+    "code": 500,
+    "reason": "unknown exception"
+}
+```
+
+## API 목록
+
 * Admin API
+  * 관리자 로그인
   * 관리자 등록
   * 관리자 정보
   * 관리자 목록
@@ -11,9 +42,92 @@
   * 회원정보 수정
   * 회원정보 삭제
 ***
+### 관리자 로그인
+```
+POST /api/login
+```
+#### Request Body
+```json
+{
+  "id" : "admin",
+  "password" : "12345678"
+}
+```
+#### Response Header(추가예정)
+```json
+{
+  "JSESSIONID" : "18314C93D91039103AFD"
+}
+```
+#### Response Body
+```json
+{
+  "code" : 200,
+  "reason" : "success"
+}
+```
+
 ### 관리자 등록
 ```
-GET API
+POST /api/admin
+```
+#### Request Body
+```json
+{
+  "id" : "manager2",
+  "password" : "abcd1234",
+  "name" : "Jung",
+  "email" : "manager2@digicaps.com",
+  "company" : "DigiCAP",
+  "permission" : 2
+}
+```
+#### Response Body
+```json
+{
+    "code": 200,
+    "reason": "success"
+}
+```
+### 관리자 정보
+```
+GET /api/admin/{id}
+```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+id |string | Admin ID
+
+#### Response Body
+```json
+{
+    "index": 1,
+    "id": "admin",
+    "password": "12345678",
+    "name": "Admin",
+    "email": "admin@digicaps.com",
+    "company": "DigiCAP",
+    "permission": 1,
+    "regdate": 1542710060340,
+    "updatedate": 1542710060340
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+### 관리자 등록
+```
+POST /api/admin
 ```
 #### Parameter
 Name       |Type   |Description
