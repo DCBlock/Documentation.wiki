@@ -45,11 +45,7 @@ reason|string|에러 이유
   * 메뉴 추가
   * 메뉴 수정
   * [구매 취소 승인](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%8A%B9%EC%9D%B8%EB%B0%B1%EC%98%A4%ED%94%BC%EC%8A%A4%EC%97%90%EC%84%9C%EB%A7%8C-%EA%B0%80%EB%8A%A5) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-* Admin API
-  * 관리자 등록
-  * 관리자 정보 관리
-  * 사용자 등록
-  * 사용자 정보 관리
+* deprecated
   * [사용자 정보 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C) 
 
 ***
@@ -354,81 +350,4 @@ DELETE /menus
     "code": 11
   }
 ]
-```
-***
-### Admin API 작성중
-### 관리자 등록
-```
-POST /api/admin
-{
-  "id" : "admin",
-  "password" : "aaaaaaaa",
-  "name" : "Admin",
-  "email" : "admin@digicaps.com",
-  "company" : "DigiCAP",
-  "permission" : 1
-}
-```
-### 관리자 정보관리
-```
-GET /api/admin
-{
- "Admin" : [
-    {
-      "index" : 1
-      "id" : "admin",
-      "password" : "aaaaaaaa",
-      "name" : "Admin",
-      "email" : "admin@digicaps.com",
-      "company" : "DigiCAP",
-      "permission" : 1
-    }, 
-    {
-      "index" : 2
-      "id" : "manager",
-      "password" : "bbbbbbbb",
-      "name" : "Manager",
-      "email" : "admin@digicaps.com",
-      "company" : "DigiCAP",
-      "permission" : 2
-    }, 
-  ]
-}
-```
-### 관리자 정보 수정
-```
-> 해당 인덱스의 관리자 정보 전체 수정
-PUT /api/admin/{index}
-{
-  "index" : 1
-  "id" : "admin",
-  "password" : "cccccccc",
-  "name" : "Han",
-  "email" : "boss@digicaps.com",
-  "company" : "DigiCAP",
-  "permission" : 1
-}
-```
-
-```
-### 사용자 등록
- > 관리자 등록과 같은 방법으로 처리 예정
-```
-
-```
-### Admin API List
-* 관리자 로그인 : POST /api/login
- > RequestBody : id, password
-* 관리자 정보 획득 : GET /api/admin/{id}
-* 관리자 정보 리스트 : GET /api/admin
-* 관리자 정보 등록 : POST /api/admin
-* 관리자 정보 수정 : PATCH /api/admin/{id}
-* 관리자 정보 삭제 : DELETE /api/admin/{id}
-
-* 회원 정보 획득 : GET /api/users
- > Parameter : rfid, email
-* 회원 정보 리스트 : GET /api/users/{paging}
-* 회원 정보 등록 : POST /api/users
-* 회원 정보 수정 : PATCH /api/users/{index}
-* 회원 정보 삭제 : DELETE /api/users/{index}
 ```
