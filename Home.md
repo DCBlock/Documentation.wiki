@@ -10,7 +10,8 @@
 - [기능 정의](https://github.com/dcblock/wiki/wiki/기능-정의)
 - [메뉴 아이템 목록 및 속성](https://github.com/dcblock/wiki/wiki/메뉴-아이템-목록-및-속성)
 - [데이타베이스 정의](https://github.com/dcblock/wiki/wiki/데이타베이스-정의)
-- [Restful API 정의](https://github.com/dcblock/wiki/wiki/Restful-API-정의)
+- [Restful API 정의 (DCCaffeAPI)](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-정의)
+- [Restful API 정의 (DCAdminAPI)](https://github.com/dcblock/wiki/wiki/DCAdminAPI-정의)
 - [토큰 보상 방안 기획](https://github.com/dcblock/wiki/wiki/토큰-보상-방안-기획)
 - [장비 사양](https://github.com/dcblock/wiki/wiki/장비-사양)
 
