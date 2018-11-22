@@ -184,28 +184,136 @@ id |string | AdminID
   "reason": "success"
 }
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-### 관리자 등록
+### 회원정보 등록
 ```
-POST /api/admin
+POST /api/users
+```
+#### Request Body
+```json
+{
+  "email" : "test@digicaps.com",
+  "rfid" : "aabbcc0023",
+  "name" : "kim",
+  "company" : "DigiCAP",
+  "leave" : false
+}
+```
+#### Response Body
+```json
+{
+  "code": 200,
+  "reason": "success"
+}
+```
+### 회원정보
+```
+GET /api/admin?rfid={rfid} or email={email}
 ```
 #### Parameter
 Name       |Type   |Description
 -----------|-------|-----------------------------------
-aaa |string | aaa
+rfid |string | RFID or E-mail 
 
 #### Response Body
 ```json
-blabla
+{
+  "index": 0,
+  "email": "hong@digicaps.com",
+  "rfid": "1234567890",
+  "name": "홍길동",
+  "company": "digicap",
+  "leave": false,
+  "regdate": 1542083153369,
+  "updatedate": 1542083153369
+}
+```
+### 회원정보 목록
+```
+GET /api/users/page/{paging}
+```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+paging |integer | 페이징 처리(10개씩 묶음 1,2,3 ...)
+
+#### Response Body
+```json
+{
+    "Users": [
+        {
+            "index": 0,
+            "email": "hong@digicaps.com",
+            "rfid": "1234567890",
+            "name": "홍길동",
+            "company": "digicap",
+            "leave": false,
+            "regdate": 1542083153369,
+            "updatedate": 1542083153369
+        },
+        ... 중략 ...
+        {
+            "index": 10,
+            "email": "test8@digicaps.com",
+            "rfid": "aabbcc0008",
+            "name": "kim",
+            "company": "DigiCAP",
+            "leave": false,
+            "regdate": 1542783698711,
+            "updatedate": 1542783698711
+        },
+        {
+            "index": 11,
+            "email": "test9@digicaps.com",
+            "rfid": "aabbcc0009",
+            "name": "kim",
+            "company": "DigiCAP",
+            "leave": false,
+            "regdate": 1542783704961,
+            "updatedate": 1542783704961
+        }
+    ]
+}
+```
+### 회원정보 수정
+```
+PATCH /api/users/{index}
+```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+index |string | Index
+
+#### Request Body
+```json
+{
+  "index" : 4,
+  "email" : "test004@digicaps.com",
+  "rfid" : "aabbcc0023",
+  "name" : "kim",
+  "company" : "DigiCAP",
+  "leave" : false
+}
+```
+#### Response Body
+```json
+{
+  "code": 200,
+  "reason": "success"
+}
+```
+### 회원정보 삭제
+```
+POST /api/users/{index}
+```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+index |string | Index
+
+#### Response Body
+```json
+{
+  "code": 200,
+  "reason": "success"
+}
 ```
