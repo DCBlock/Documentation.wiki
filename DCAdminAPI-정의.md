@@ -85,8 +85,8 @@ POST /api/admin
 #### Response Body
 ```json
 {
-    "code": 200,
-    "reason": "success"
+  "code": 200,
+  "reason": "success"
 }
 ```
 ### 관리자 정보
@@ -101,18 +101,89 @@ id |string | Admin ID
 #### Response Body
 ```json
 {
-    "index": 1,
-    "id": "admin",
-    "password": "12345678",
-    "name": "Admin",
-    "email": "admin@digicaps.com",
-    "company": "DigiCAP",
-    "permission": 1,
-    "regdate": 1542710060340,
-    "updatedate": 1542710060340
+  "index": 1,
+  "id": "admin",
+  "password": "12345678",
+  "name": "Admin",
+  "email": "admin@digicaps.com",
+  "company": "DigiCAP",
+  "permission": 1,
+  "regdate": 1542710060340,
+  "updatedate": 1542710060340
+}
+```
+### 관리자 목록
+```
+GET /api/admin
+```
+#### Response Body
+```json
+{
+    "Admin": [
+        {
+            "index": 1,
+            "id": "admin",
+            "password": "abcd1234",
+            "name": "Admin",
+            "email": "admin@digicaps.com",
+            "company": "DigiCAP",
+            "permission": 1,
+            "regdate": 1542710060340,
+            "updatedate": 1542710060340
+        },
+        {
+            "index": 2,
+            "id": "manager",
+            "password": "bbbbbbbb",
+            "name": "Kim",
+            "email": "manager@digicaps.com",
+            "company": "DigiCAP",
+            "permission": 2,
+            "regdate": 1542781565825,
+            "updatedate": 1542782304799
+        }
+    ]
+}
+```
+### 관리자 정보 수정
+```
+PATCH /api/admin/{id}
+```
+#### Request Body
+```json
+{
+  "id" : "manager",
+  "password" : "bbbbbbbb",
+  "name" : "Kim",
+  "email" : "manager@digicaps.com",
+  "company" : "DigiCAP",
+  "permission" : 2
 }
 ```
 
+#### Response Body
+```json
+{
+  "code": 200,
+  "reason": "success"
+}
+```
+### 관리자 정보 삭제
+```
+DELETE /api/admin/{id}
+```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+id |string | AdminID
+
+#### Response Body
+```json
+{
+  "code": 200,
+  "reason": "success"
+}
+```
 
 
 
