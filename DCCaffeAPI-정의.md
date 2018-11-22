@@ -302,11 +302,30 @@ POST /purchases/tokens/purchased
   "rfid": "1234567890" // Hash()는 적용예정
 }
 ```
-
 #### Response Body
 ```json
 {
   "uri": "http://10.1.103.12:8080/api/caffe/purchases/purchased/users/1234567890123456789123456789"
+}
+```
+
+### 카테고리 추가   
+카테고리를 추가한다.
+```
+POST /categories
+```
+#### Request Body
+```json
+{
+  "name": "Coffee"
+}
+```
+#### Response Body
+```json
+{
+  "name": "Coffee,
+  "code": 24,
+  "order": 9
 }
 ```
 
