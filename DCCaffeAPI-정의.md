@@ -316,8 +316,8 @@ POST /purchases/tokens/purchased
 
 ***
 
-### 메뉴 삭제   
-카페에서 제공하는 메뉴를 삭제한다.
+### 카테고리 삭제   
+카페에서 카테고리를 삭제한다.
 ```
 DELETE /categories/{code}
 ```
