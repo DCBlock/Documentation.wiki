@@ -1,7 +1,7 @@
 
 ## API Version 
 * [참고 자료](https://restfulapi.net/versioning/)
-* API Version은 Request Header에 Accept에 다음과 같이 설정한다.
+* API Version은 Request Header에 다음과 같이 설정한다.
 ```
 Accept: application/vnd.digicap.v1+json
 ```
