@@ -1,4 +1,5 @@
 
+
 ## API Version 
 * [참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -299,7 +300,7 @@ GET /categories
 ### 구매목록 URI 생성 요청
 카페에서 제공하는 카테고리 목록을 조회한다.
 ```
-POST /purchases/tokens/purchased
+POST /purchases/temporary
 ```
 #### Request Body
 ```json
@@ -310,7 +311,7 @@ POST /purchases/tokens/purchased
 #### Response Body
 ```json
 {
-  "uri": "http://10.1.103.12:8080/api/caffe/purchases/purchased/users/1234567890123456789123456789"
+  "uri": "http://10.1.103.12:9090/dcblck/manager/purchases/5a2f82dd-5218-4fb9-8f51-2503314c83b3"
 }
 ```
 
