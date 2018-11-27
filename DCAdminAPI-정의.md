@@ -65,9 +65,7 @@ POST /api/login
 ```
 
 요청 결과로 갱신된 새로운 access_token과 Token 인증 방식은 "bearer" 인증 방식을 사용한다.
-
 bearer authentication 방식은 요청 헤더에 "Authorization: Bearer < token >" 형태로 전송되어야 한다.
-
 이 방식은 OAuth를 위해서 고안된 방법이며 RFC 6750에 표준 명세되어 있다.
 
 ### 토큰 검증
