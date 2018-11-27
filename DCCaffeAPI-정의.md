@@ -320,8 +320,16 @@ POST /purchases/temporary
 ### 임시키를 이용한 구매 이용 내역 조회
 일회성 키를 이용하여 구매목록을 조회한다.
 ```
-GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3?q=
+GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3?purchaseBefore=1970-01-01T00:00:00Z&purchaseAfter=1970-01-01T00:00:00Z
+GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3?purchaseBefore%3D1970-01-01T00%3A00%3A00Z%26purchaseAfter%3D1970-01-01T00%3A00%3A00Z
 ```
+#### Parameter
+? 이후의 query는 url Encode를 적용[https://codebeautify.org/url-encode-string](https://codebeautify.org/url-encode-string)
+
+**Name**        |**Type**|**Description**
+----------------|--------|---------------
+`purchaseBefore`|datetime|**필수**. RFC 3339 time format(ex: 1970-01-01T00:00:00Z)
+`purchaseAfter` |datetime|**필수**. RFC 3339 time format(ex: 1970-01-01T00:00:00Z)
 #### Response Body
 ```json
 {
