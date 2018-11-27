@@ -35,6 +35,8 @@ _Payload_
 ~~~
 
 ## Private Claims
+### id
+* user id
 ### role
 
 ※  계정의 타입 정도의 의미로 사용
