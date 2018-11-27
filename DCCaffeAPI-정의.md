@@ -311,7 +311,7 @@ POST /purchases/temporary
 #### Response Body
 ```json
 {
-  "uri": "http://10.1.103.12:9090/dcblck/manager/purchases/5a2f82dd-5218-4fb9-8f51-2503314c83b3"
+  "uri": "http://이부분은 ViewPage를 담당하는 태호와 상의 후에 Fixed/5a2f82dd-5218-4fb9-8f51-2503314c83b3"
 }
 ```
 
