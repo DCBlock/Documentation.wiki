@@ -58,6 +58,8 @@ POST /api/login
 ```
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3...(중략)...6InBpZFJBZ3hhK01RPSJ9.8c2eTL8oCgVUNj3WSD1OMxbnxKWzr36vhaHbB3Ozg2U",
   "token_type":"bearer",
@@ -87,6 +89,8 @@ Authorization |string | JWT Header(Bearer eyjb...(Token))
 
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "code": 200,
   "reason": "success"
@@ -99,6 +103,8 @@ POST /api/admin
 ```
 #### Request Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "id" : "manager2",
   "password" : "abcd1234",
@@ -126,6 +132,8 @@ id |string | Admin ID
 
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "index": 1,
   "id": "admin",
@@ -144,6 +152,8 @@ GET /api/admin
 ```
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
     "Admin": [
         {
@@ -177,6 +187,8 @@ PATCH /api/admin/{id}
 ```
 #### Request Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "id" : "manager",
   "password" : "bbbbbbbb",
@@ -189,6 +201,8 @@ PATCH /api/admin/{id}
 
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "code": 200,
   "reason": "success"
@@ -205,6 +219,8 @@ id |string | AdminID
 
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "code": 200,
   "reason": "success"
@@ -216,6 +232,8 @@ POST /api/users
 ```
 #### Request Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "email" : "test@digicaps.com",
   "rfid" : "aabbcc0023",
@@ -226,6 +244,8 @@ POST /api/users
 ```
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "code": 200,
   "reason": "success"
@@ -242,6 +262,8 @@ rfid |string | RFID or E-mail
 
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "index": 0,
   "email": "hong@digicaps.com",
@@ -264,6 +286,8 @@ paging |integer | 페이징 처리(10개씩 묶음 1,2,3 ...)
 
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
     "Users": [
         {
@@ -322,6 +346,8 @@ index |string | Index
 ```
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "code": 200,
   "reason": "success"
@@ -338,6 +364,8 @@ index |string | Index
 
 #### Response Body
 ```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
 {
   "code": 200,
   "reason": "success"
