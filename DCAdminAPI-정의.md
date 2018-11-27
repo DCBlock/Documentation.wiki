@@ -59,7 +59,21 @@ POST /api/login
 #### Response Header
 ```json
 {
-  "Authorization" : "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3...(중략)...6InBpZFJBZ3hhK01RPSJ9.8c2eTL8oCgVUNj3WSD1OMxbnxKWzr36vhaHbB3Ozg2U"
+  "Authorization" : "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3...(중략)...6InBpZFJBZ3hhK01RPSJ9.8c2eTL8oCgVUNj3WSD1OMxbnxKWzr36vhaHbB3Ozg2U"~~
+}
+
+※ Rest API에서 인증 토큰은 "access token"이라는 용어로 통용되므로 수정하면 개발자가 이해하기 좋을 것 같습니다. 
+
+※ Bearer 토큰 인증 방식이라고도 부르고 RFC6750의 OAUTH 표준 스킴이라고 합니다.
+
+요청 헤더에 | Authorization: Bearer <token> | 과 같은 형태로 넣어서 API에 ACCESS 하는 방식이라고 하네요.
+
+따라서, 토큰 값에 Bearer 문자열을 제외한 토큰만 아래 처럼 내려주면 될 것 같습니다. 
+
+(참조 가능한 상용 API들 확인해 보니 아래와 같이 수정하는 것이 좋을 것 같습니다.)
+
+{
+  "access_token" : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3...(중략)...6InBpZFJBZ3hhK01RPSJ9.8c2eTL8oCgVUNj3WSD1OMxbnxKWzr36vhaHbB3Ozg2U"
 }
 ```
 #### Response Body
