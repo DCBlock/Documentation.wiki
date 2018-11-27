@@ -31,6 +31,7 @@ reason|string|에러 이유
 
 * Admin API
   * [관리자 로그인](https://github.com/dcblock/wiki/wiki/DCAdminAPI-%EC%A0%95%EC%9D%98#%EA%B4%80%EB%A6%AC%EC%9E%90-%EB%A1%9C%EA%B7%B8%EC%9D%B8)  ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [토큰 검증](https://github.com/dcblock/wiki/wiki/DCAdminAPI-%EC%A0%95%EC%9D%98#%EA%B4%80%EB%A6%AC%EC%9E%90-%EB%A1%9C%EA%B7%B8%EC%9D%B8)  ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [관리자 등록](https://github.com/dcblock/wiki/wiki/DCAdminAPI-%EC%A0%95%EC%9D%98#%EA%B4%80%EB%A6%AC%EC%9E%90-%EB%93%B1%EB%A1%9D) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [관리자 정보](https://github.com/dcblock/wiki/wiki/DCAdminAPI-%EC%A0%95%EC%9D%98#%EA%B4%80%EB%A6%AC%EC%9E%90-%EC%A0%95%EB%B3%B4) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [관리자 목록](https://github.com/dcblock/wiki/wiki/DCAdminAPI-%EC%A0%95%EC%9D%98#%EA%B4%80%EB%A6%AC%EC%9E%90-%EB%AA%A9%EB%A1%9D) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
@@ -64,6 +65,23 @@ POST /api/login
 {
   "code" : 200,
   "reason" : "success"
+}
+```
+### 토큰 검증
+ > 현재 만료시간은 60초로 설정되어 있음
+```
+POST /api/validation
+```
+#### Request Header
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+Authorization |string | JWT Header(Bearer eyjb...(Token))
+
+#### Response Body
+```json
+{
+  "code": 200,
+  "reason": "success"
 }
 ```
 
