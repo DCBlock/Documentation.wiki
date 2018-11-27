@@ -12,17 +12,25 @@ _Header_
   "alg": "HS256"
 }
 
-※ HS256(HMAC with SHA256)서명의 Test용 Secret Key는 담당자가 임의로 정하는 것으로 하고, config 외부 설정 가능하게 한다.
+※ HS256(HMAC with SHA256)서명의 Test용 Secret Key는 임의로 사용하고, 
+config 외부 설정 가능하게 하여 배포시 정한 값을 사용하기로 한다.
 
 _Payload_
 {
-	"iss":"dcadmin",     // 토큰 발행자
-	"exp":1518239022,    // 토큰 만료 일자
-	"iat": 1516239022,   // 토큰 발행 일자
-	"id":"cheery",       // 각 API에서 누가 먼짓을 했는지 책임추적을 위해 로깅을 할 경우 필요로 예상
-	"role":"operator",   // 해당 사용자의 역할
-	"grant":[manageuser, managemenu, viewstatiscs, manageadmin], // 해당 사용자의 허용되는 권한
-	"company":"digicap"  // 해당 사용자의 소속
+        // 토큰 발행자
+	"iss":"dcadmin",   
+        // 토큰 만료 일자
+	"exp":1518239022,   
+        // 토큰 발행 일자 
+	"iat": 1516239022,
+        // 각 API에서 누가 먼짓을 했는지 책임추적을 위해 로깅을 할 경우 필요로 예상
+	"id":"cheery",    
+        // 해당 사용자의 역할  
+	"role":"operator",
+        // 해당 사용자의 허용되는 권한
+	"grant":[manageuser, managemenu, viewstatiscs, manageadmin], 
+        // 해당 사용자의 소속
+	"company":"digicap"  
 }
 ~~~
 
