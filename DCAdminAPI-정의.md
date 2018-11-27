@@ -54,7 +54,7 @@ POST /api/login
   "password" : "12345678"
 }
 ```
-#### Response Header(추가예정)
+#### Response Header
 ```json
 {
   "Authorization" : "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3...(중략)...6InBpZFJBZ3hhK01RPSJ9.8c2eTL8oCgVUNj3WSD1OMxbnxKWzr36vhaHbB3Ozg2U"
