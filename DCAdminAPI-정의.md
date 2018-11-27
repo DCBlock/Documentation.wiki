@@ -56,7 +56,7 @@ POST /api/login
 #### Response Header(추가예정)
 ```json
 {
-  "JSESSIONID" : "18314C93D91039103AFD"
+  "Authorization" : "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3...(중략)...6InBpZFJBZ3hhK01RPSJ9.8c2eTL8oCgVUNj3WSD1OMxbnxKWzr36vhaHbB3Ozg2U"
 }
 ```
 #### Response Body
