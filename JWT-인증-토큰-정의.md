@@ -34,6 +34,7 @@ _Payload_
 }
 ~~~
 
+## Registered Claims
 * exp: UNIX timestamp when the token expires (Expiration)
 * iat: UNIX timestamp when the token was created (Issued At)
 
