@@ -452,16 +452,26 @@ PATCH /menus
 ```
 #### Request Body
 ```json
-{
-  [
-    {
-    }
-  ]
-}
+[
+  {
+    "name": "Coffee",
+    "order": 0,
+    "code": 100
+  },
+  {
+    "name": "Tea",
+    "order": 1,
+    "code": 200
+  },
+  {
+    "name": "Drink",
+    "order": 2,
+    "code": 300
+  }
+]
 ```
 #### Response Body
 ```json
 {
-
 }
 ```
