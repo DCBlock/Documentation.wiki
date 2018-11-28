@@ -326,12 +326,32 @@ GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3?purchaseBefore=154
 
 **Name**        |**Type** |**Description**
 ----------------|---------|---------------
-`purchaseBefore`|timestamp|**필수**. Unix Timestamp[https://www.unixtimestamp.com/](https://www.unixtimestamp.com/)
-`purchaseAfter` |timestamp|**필수**. Unix Timestamp[https://www.unixtimestamp.com/](https://www.unixtimestamp.com/)
+`purchaseBefore`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`purchaseAfter` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 #### Response Body
 ```json
 {
-  "uri": "구매목록들"
+  "name": "홍길동",
+  "purchases": [
+    {
+      "code": 1,
+      "price": 3300,
+      "dc_price": 0,
+      "opt_type": 0,
+      "opt_size": 0,
+      "count": 5,
+      "menu_name_kr": "카라멜 마끼아또"
+    },
+    {
+      "code": 8,
+      "price": 3000,
+      "dc_price": 0,
+      "opt_type": 1,
+      "opt_size": 0,
+      "count": 1,
+      "menu_name_kr": "인디안 차이라떼"
+    }
+  ]
 }
 ```
 
