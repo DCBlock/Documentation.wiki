@@ -324,6 +324,8 @@ GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3?purchaseBefore=154
 ```
 #### Parameter
 
+> 검색날짜 조건: purchaseAfter < reg_date < purchaseBefore
+
 **Name**        |**Type** |**Description**
 ----------------|---------|---------------
 `purchaseBefore`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
