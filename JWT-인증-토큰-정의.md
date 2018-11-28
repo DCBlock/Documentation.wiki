@@ -34,6 +34,9 @@ _Payload_
 }
 ~~~
 
+* exp: UNIX timestamp when the token expires (Expiration)
+* iat: UNIX timestamp when the token was created (Issued At)
+
 ## Private Claims
 ### id
 * user id
