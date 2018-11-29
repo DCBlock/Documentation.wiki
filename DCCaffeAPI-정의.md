@@ -250,7 +250,7 @@ GET /users
 #### Example
 rfid가 `1234567890` 사용자를 조회하는 URL은 다음과 같다.
 ```
-http://IP:PORT/api/caffe/users?rfid=Hash(1234567890)
+http://IP:PORT/api/caffe/users?rfid=e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24
 ```
 email이 `hong@digicap.com` 사용자를 조회하는 URL은 다음과 같다.
 ```
@@ -297,7 +297,7 @@ GET /categories
 
 ***
 
-### 구매목록 URI 생성 요청
+### 일회용 구매목록 URI 생성 요청
 카페에서 제공하는 카테고리 목록을 조회한다.
 ```
 POST /purchases/temporary
@@ -319,7 +319,7 @@ POST /purchases/temporary
 
 ***
 
-### 임시키를 이용한 구매 이용 내역 조회
+### 일회용 구매목록 URI를 이용한 내역 조회
 일회성 키를 이용하여 구매목록을 조회한다.
 ```
 GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
@@ -526,7 +526,7 @@ PATCH /menus/{category}
 > 사용자가 일정 기간 동안 구매한 총액, 할인된 금액 정보를 요청한다.
 
 ```
-GET /purchases/purchase/rfid/SHA256(RFID 번호)?purchaseBefore=1543372880&purchaseAfter=1543372880
+GET /purchases/purchase/rfid/e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24?purchaseBefore=1543372880&purchaseAfter=1543372880
 ```
 
 #### Parameter
