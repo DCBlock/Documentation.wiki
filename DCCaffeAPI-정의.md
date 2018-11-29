@@ -42,7 +42,7 @@ reason|string|에러 이유
   * [카테고리 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [카테고리 삭제](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%82%AD%EC%A0%9C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [카테고리 추가](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%B6%94%EA%B0%80) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-  * 카테고리 수정
+  * [카테고리 수정](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%88%98%EC%A0%95) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [메뉴 삭제](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%82%AD%EC%A0%9C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [메뉴 추가](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%B6%94%EA%B0%80) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * 메뉴 수정
