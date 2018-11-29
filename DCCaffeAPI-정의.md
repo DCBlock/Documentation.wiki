@@ -501,8 +501,8 @@ PATCH /menus/{category}
     "price": 2500,
     "dc_digicap": 1500,
     "dc_covision": 0,
-    "opt_size: 1,
-    "opt_type: 1
+    "opt_size": 1,
+    "opt_type": 1
   },
   {
     "order": 1,
@@ -511,8 +511,8 @@ PATCH /menus/{category}
     "price": 3500,
     "dc_digicap": 1500,
     "dc_covision": 0,
-    "opt_size: 1,
-    "opt_type: 1
+    "opt_size": 1,
+    "opt_type": 1
   }
 ]
 ```
