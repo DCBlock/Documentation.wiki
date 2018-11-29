@@ -1,5 +1,6 @@
 
 
+
 ## API Version 
 * [참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -320,20 +321,18 @@ POST /purchases/temporary
 ### 임시키를 이용한 구매 이용 내역 조회
 일회성 키를 이용하여 구매목록을 조회한다.
 ```
-GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3?purchaseBefore=1543372880&purchaseAfter=1543372880
+GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
 ```
 #### Parameter
+```
+```
 
-> 검색날짜 조건: purchaseAfter < reg_date < purchaseBefore
-
-**Name**        |**Type** |**Description**
-----------------|---------|---------------
-`purchaseBefore`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`purchaseAfter` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 #### Response Body
 ```json
 {
   "name": "홍길동",
+  "total": 6000,
+  "dc_total": 0,
   "purchases": [
     {
       "code": 1,
@@ -389,7 +388,7 @@ POST /categories
 #### Response Body
 ```json
 {
-  "name": "Coffee,
+  "name": "Coffee",
   "code": 24,
   "order": 9
 }
@@ -472,8 +471,7 @@ PATCH /menus
 ```
 #### Response Body
 ```json
-{
-}
+{}
 ```
 
 ***
@@ -518,6 +516,5 @@ PATCH /menus/{category}
 ```
 #### Response Body
 ```json
-{
-}
+{}
 ```
