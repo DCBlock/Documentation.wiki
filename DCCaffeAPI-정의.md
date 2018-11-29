@@ -34,6 +34,7 @@ reason|string|에러 이유
   * [영수증 번호 요청](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%98%81%EC%88%98%EC%A6%9D-%EB%B2%88%ED%98%B8-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 요청](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 취소 요청](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * 구매한 총액 요청
   * [일회용 구매목록 URI 생성 요청](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri-%EC%83%9D%EC%84%B1-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [일회용 구매목록 URI를 이용한 내역 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%9E%84%EC%8B%9C%ED%82%A4%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EA%B5%AC%EB%A7%A4-%EC%9D%B4%EC%9A%A9-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
 * 백오피스에서 필요한 Caffe API
@@ -45,6 +46,7 @@ reason|string|에러 이유
   * [메뉴 추가](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%B6%94%EA%B0%80) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [메뉴 수정](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%88%98%EC%A0%95) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 취소 승인](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%8A%B9%EC%9D%B8%EB%B0%B1%EC%98%A4%ED%94%BC%EC%8A%A4%EC%97%90%EC%84%9C%EB%A7%8C-%EA%B0%80%EB%8A%A5) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * 구매 목록 조회
 * deprecated
   * ~[사용자 정보 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C)~
 
@@ -303,13 +305,15 @@ POST /purchases/temporary
 #### Request Body
 ```json
 {
-  "rfid": "1234567890" // Hash()는 적용예정
+  "rfid": "SHA256(1111122222)",
+  "purchaseBefore": 1543372880,
+  "purchaseAfter": 1543372880
 }
 ```
 #### Response Body
 ```json
 {
-  "uri": "http://이부분은 ViewPage를 담당하는 태호와 상의 후에 Fixed/5a2f82dd-5218-4fb9-8f51-2503314c83b3"
+  "uri": "http://태호서버 IP:PORT/PATH/5a2f82dd-5218-4fb9-8f51-2503314c83b3"
 }
 ```
 
@@ -514,4 +518,29 @@ PATCH /menus/{category}
 #### Response Body
 ```json
 {}
+```
+
+***
+
+### 구매한 총액 요청   
+> 사용자가 일정 기간 동안 구매한 총액, 할인된 금액 정보를 요청한다.
+
+```
+GET /purchases/purchase/rfid/SHA256(RFID 번호)?purchaseBefore=1543372880&purchaseAfter=1543372880
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: purchaseAfter <= reg_date <= purchaseBefore
+
+**Name**        |**Type** |**Description**
+----------------|---------|---------------
+`purchaseBefore`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`purchaseAfter` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+
+#### Response Body
+```json
+{
+  "total_price": 25000,
+  "total_dc_price": 15000
+}
 ```
