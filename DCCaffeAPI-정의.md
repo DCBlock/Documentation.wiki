@@ -475,3 +475,49 @@ PATCH /menus
 {
 }
 ```
+
+***
+
+### 메뉴 수정   
+> 카페에서 제공하는 메뉴를 수정한다. 수정으로 삭제, 추가 기능을 제공하지 않는다. 
+
+> 특정 카테고리에 속한 모든 메뉴를 한번에 처리한다. 
+
+> 수정 기능은 기존의 메뉴에서 "name_en", "name_kr", "price", "dc_digicap", "dc_covision", "order", "opt_size", "opt_type" 만 수정가능하다. 
+
+> order는 동일한 값을 설정할 수 없다. 
+
+> 메뉴의 카테고리 이동 기능도 제공하지 않음.
+```
+PATCH /menus/{category}
+```
+#### Request Body
+```json
+[
+  {
+    "order": 0,
+    "name_en": "americano",
+    "name_kr": "아메리카노",
+    "price": 2500,
+    "dc_digicap": 1500,
+    "dc_covision": 0,
+    "opt_size: 1,
+    "opt_type: 1
+  },
+  {
+    "order": 1,
+    "name_en": "americano latte",
+    "name_kr": "아메리카노 라떼",
+    "price": 3500,
+    "dc_digicap": 1500,
+    "dc_covision": 0,
+    "opt_size: 1,
+    "opt_type: 1
+  }
+]
+```
+#### Response Body
+```json
+{
+}
+```
