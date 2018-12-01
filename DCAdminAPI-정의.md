@@ -74,9 +74,9 @@ Content-Type: application/json;charset=UTF-8
 bearer authentication 방식은 요청 헤더에 "Authorization: Bearer < token >" 형태로 전송되어야 한다.
 이 방식은 OAuth를 위해서 고안된 방법이며 RFC 6750에 표준 명세되어 있다.
 
-* 토큰 재발행과 재사용 (refresh_token의 사용유무 ??!!)
+* 토큰 재발행과 재사용 방법 (refresh_token)
 
-필요할까?? 토큰이 만료 시간이 있어서 login 없이 토큰 갱신이 필요할 거같긴한데??? 토큰 만료시간 이후 무조건 다시 로그인도 이상하긴하다.
+access_token의 유효기간 만료 직전 access_token 기간 갱신 방법
 
 ### 토큰 검증
  > 현재 만료시간은 60초로 설정되어 있음
