@@ -191,16 +191,16 @@ receipt_id |string | **필수**. 영수증 id
       "category": 100,
       "code": 1,
       "price": 1000,
-      "opt_type": 0,
-      "opt_size": 0,
+      "type": "ICED",
+      "size": "SMALL",
       "count": 5
     },
     {
       "category": 200,
       "code": 8,
       "price": 1500,
-      "opt_type": 1,
-      "opt_size": 0,
+      "type": "HOT",
+      "size": "REGULAR",
       "count": 1
     }
   ]
@@ -225,16 +225,16 @@ receipt_id |string | **필수**. 영수증 id
       "category": 100,
       "code": 1,
       "price": 1000,
-      "opt_type": 0,
-      "opt_size": 0,
+      "type": "HOT",
+      "size": "REGULAR",
       "count": 5
     },
     {
       "category": 200,
       "code": 8,
       "price": 1500,
-      "opt_type": 1,
-      "opt_size": 0,
+      "type": "HOT",
+      "size": "REGULAR",
       "count": 1
     }
   ]
@@ -351,8 +351,8 @@ GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
       "code": 1,
       "price": 3300,
       "dc_price": 0,
-      "opt_type": 0,
-      "opt_size": 0,
+      "type": "HOT",
+      "size": "REGULAR",
       "count": 5,
       "menu_name_kr": "카라멜 마끼아또"
     },
@@ -360,8 +360,8 @@ GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
       "code": 8,
       "price": 3000,
       "dc_price": 0,
-      "opt_type": 1,
-      "opt_size": 0,
+      "type": "HOT",
+      "size": "REGULAR",
       "count": 1,
       "menu_name_kr": "인디안 차이라떼"
     }
@@ -435,8 +435,8 @@ POST /menus
   "price": 2500,
   "dc_digicap": 0,
   "dc_covision": 0,
-  "opt_type": 0,
-  "opt_size": 0
+  "type": "HOT",
+  "size": "REGULAR",
 }
 ```
 #### Response Body
@@ -450,8 +450,8 @@ POST /menus
   "price": 2500,
   "dc_digicap": 0,
   "dc_covision": 0,
-  "opt_type": 0,
-  "opt_size": 0
+  "type": "HOT",
+  "size": "REGULAR",
 }
 ```
 
@@ -512,8 +512,8 @@ PATCH /menus/{category}
     "price": 2500,
     "dc_digicap": 1500,
     "dc_covision": 0,
-    "opt_size": 1,
-    "opt_type": 1
+    "type": "HOT",
+    "size": "REGULAR",
   },
   {
     "order": 1,
@@ -522,8 +522,8 @@ PATCH /menus/{category}
     "price": 3500,
     "dc_digicap": 1500,
     "dc_covision": 0,
-    "opt_size": 1,
-    "opt_type": 1
+    "type": "HOT",
+    "size": "REGULAR",
   }
 ]
 ```
