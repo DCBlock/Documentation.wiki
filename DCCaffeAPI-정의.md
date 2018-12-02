@@ -149,16 +149,16 @@ POST /purchases/purchase/receipt/{receipt_id}
       "category": 100,
       "code": 1,
       "price": 1000,
-      "opt_type": 0,
-      "opt_size": 0,
+      "type": "HOT",
+      "size": "REGULAR",
       "count": 5
     },
     {
       "category": 200,
       "code": 8,
       "price": 1500,
-      "opt_type": 1,
-      "opt_size": 0,
+      "type": "HOT",
+      "size": "REGULAR",
       "count": 1
     }
   ]
