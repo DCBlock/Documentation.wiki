@@ -67,7 +67,9 @@ GET /menus
       "name_kr": "아메리카노",
       "price": 2500,
       "dc_digicap": 1500,
-      "dc_covision": 0
+      "dc_covision": 0,
+      "type": "HOT",
+      "size": "REGULAR"
     },
     {
       "category": 100,
@@ -76,7 +78,9 @@ GET /menus
       "name_kr": "라떼",
       "price": 2500,
       "dc_digicap": 1500,
-      "dc_covision": 0
+      "dc_covision": 0,
+      "type": "HOT",
+      "size": "REGULAR"      
     }
   ],
   "Tea": [
@@ -87,7 +91,9 @@ GET /menus
       "name_kr": "녹차",
       "price": 2500,
       "dc_digicap": 1500,
-      "dc_covision": 0
+      "dc_covision": 0,
+      "type": "HOT",
+      "size": "REGULAR"      
     },
     {
       "category": 100,
@@ -96,7 +102,9 @@ GET /menus
       "name_kr": "루이보스",
       "price": 2500,
       "dc_digicap": 1500,
-      "dc_covision": 0
+      "dc_covision": 0,
+      "type": "HOT",
+      "size": "REGULAR"      
     }
   ]
 }
