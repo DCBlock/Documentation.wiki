@@ -123,7 +123,7 @@ POST /purchases/purchase/receipt/id
 #### Request Body
 ```json
 {
-  "rfid": "1234567890" // Hash()는 적용예정
+  "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
 }
 ```
 #### Response Body
