@@ -69,7 +69,8 @@ GET /menus
       "dc_digicap": 1500,
       "dc_covision": 0,
       "type": "HOT",
-      "size": "REGULAR"
+      "size": "REGULAR",
+      "event_name": ""
     },
     {
       "category": 100,
@@ -80,7 +81,8 @@ GET /menus
       "dc_digicap": 1500,
       "dc_covision": 0,
       "type": "HOT",
-      "size": "REGULAR"      
+      "size": "REGULAR",
+      "event_name": ""      
     }
   ],
   "Tea": [
@@ -93,7 +95,8 @@ GET /menus
       "dc_digicap": 1500,
       "dc_covision": 0,
       "type": "HOT",
-      "size": "REGULAR"      
+      "size": "REGULAR",
+      "event_name": ""      
     },
     {
       "category": 100,
@@ -104,7 +107,8 @@ GET /menus
       "dc_digicap": 1500,
       "dc_covision": 0,
       "type": "HOT",
-      "size": "REGULAR"      
+      "size": "REGULAR",
+      "event_name": ""      
     }
   ]
 }
