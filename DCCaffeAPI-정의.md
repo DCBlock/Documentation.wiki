@@ -552,6 +552,7 @@ GET /purchases/purchase/rfid/e8fcbceae80a396147347c3051a6cce0884e457e90929699d4d
 #### Response Body
 ```json
 {
+  "name": "홍길동",
   "total_price": 25000,
   "total_dc_price": 15000
 }
