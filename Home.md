@@ -22,8 +22,10 @@
 ## 개발 일정
 **PHASE1**
 > DigiCAP Caffe 주문/정산의 자동화 시스템 구축
-- 2018.11.12 ~ 2018.11.30 (Alpha Release)
-- 2018.12.01 ~ 2018.12.07 (Beta Release)
+- ~~2018.11.12 ~ 2018.11.30 (Alpha Release)~~
+- 2018.11.12 ~ 2018.12.21 (Alpha Release)
+- 2018.12.21 ~ (Demo)
+- 2018.12.02 ~ 2018.12.07 (Beta Release)
 - 2018.12.10 (Release)
 
 **PHASE2**
