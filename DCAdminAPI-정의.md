@@ -6,7 +6,7 @@ Accept: application/vnd.digicap.v1+json
 ```
 
 ## API URL 구조
-* Caffe Server API URL 구조는 IP:PORT/api/{상세URL} 이다.
+* Caffe Server API URL 구조는 IP:PORT/api/admin/{상세URL} 이다.
 ```
 http://IP:PORT/api/
 ```
