@@ -254,7 +254,7 @@ Content-Type: application/json;charset=UTF-8
 ```
 ### 회원정보
 ```
-GET /api/admin?rfid={rfid} or email={email}
+GET /api/users?rfid={rfid} or email={email}
 ```
 #### Parameter
 Name       |Type   |Description
