@@ -211,12 +211,13 @@ receipt_id |string | **필수**. 영수증 id
 ### 구매 취소 승인(백오피스에서만 가능)
 사용자가 구매 취소를 요청에 대해 승인한다. 
 ```
-PATCH /purchases/purchase/receipt/{receipt_id}/cancel-approval
+PATCH /purchases/purchase/receipt/{receipt_id}/cancel-approval?purchaseDate=1543810399
 ```
 #### Parameter
-Name       |Type   |Description
------------|-------|-----------------------------------
-receipt_id |string | **필수**. 영수증 id
+Name         |Type     |Description
+-------------|---------|-----------------------------------
+receipt_id   |string   |**필수**. 영수증 id
+purchaseDate |timestamp|**필수**. 구매한 날짜 [Unix Timestam](https://www.epochconverter.com)
 #### Response Body
 ```json
 {
