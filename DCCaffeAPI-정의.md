@@ -326,7 +326,7 @@ POST /purchases/temporary
 #### Response Body
 ```json
 {
-  "uri": "http://태호서버 IP:PORT/PATH/5a2f82dd-5218-4fb9-8f51-2503314c83b3"
+  "uri": "http://10.51.6.20:8080/my_order/5a2f82dd-5218-4fb9-8f51-2503314c83b3"
 }
 ```
 
