@@ -28,7 +28,7 @@ _Payload_
         // 해당 사용자의 역할  
 	"roles":["operator"],
         // 해당 사용자의 허용되는 권한
-	"grant":[manageuser, managemenu, viewstatiscs, manageadmin], 
+	"grants":[manageuser, managemenu, viewstatiscs, manageadmin], 
         // 해당 사용자의 소속
 	"company":"digicap"  
 }
@@ -49,7 +49,7 @@ _Payload_
 * "operator" (partial access)
 * "user" (only read access)
 
-### grant
+### grants
 
 ※  접근 권한의 종류
 
