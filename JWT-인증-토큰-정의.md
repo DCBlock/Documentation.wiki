@@ -26,7 +26,7 @@ _Payload_
         // 각 API에서 누가 먼짓을 했는지 책임추적을 위해 로깅을 할 경우 필요로 예상
 	"id":"cheery",    
         // 해당 사용자의 역할  
-	"role":"operator",
+	"roles":["operator"],
         // 해당 사용자의 허용되는 권한
 	"grant":[manageuser, managemenu, viewstatiscs, manageadmin], 
         // 해당 사용자의 소속
