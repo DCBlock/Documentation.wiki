@@ -77,3 +77,43 @@ _Payload_
 모든 요청에 대한 처리는 company type으로 필터링된 데이터만 CRUD 되어야 한다. 
 
 단, "digicap"을 제외한 회사에 대하여 적용되어야 한다.
+
+
+
+## 권한 메트릭스 예시
+
+멀티 테넌트_(Multi-tenant) 환경이 아닌 디지캡만 사용했을 경우에는 roles만으로 역활 구분이 단순했을 것이다.
+다중 사용자 그룹(covision 등등)이 고려되는 Multi-tenant 구조가 필요하게 됨으로써 특정 조직의 사용자 그룹에 대한 데이터 엑세스 권한을 제어해야 한다.
+실제 대부분의 클라우드 SASS 서비스가 Multi-tenant 아키텍트이다.
+
+### api/caffe/menus/* - roles matrix
+|roles|route|verb|allowed|
+|--|--|--|--|
+|admin|/menus/* |GET|true|
+|admin|/menus/* |PATCH|true|
+|admin|/menus/* |POST|true|
+|admin|/menus/* |DELETE|true|
+||||
+|[company==digicaps]||||
+|operator|/menus/*|GET|true|
+|operator|/menus/*|PATCH|true|
+|operator|/menus/*|POST|true|
+|operator|/menus/*|DELETE|true|
+|[company==other]||||
+|operator|/menus/*|GET|false|
+|operator|/menus/*|PATCH|false|
+|operator|/menus/*|POST|false|
+|operator|/menus/*|DELETE|false|
+
+### api/caffe/menus/* - grant matrix
+|grant|route|verb|allowed|
+|--|--|--|--|
+|managemenu|/menus/* |GET|true|
+|managemenu|/menus/* |PATCH|true|
+|managemenu|/menus/* |POST|true|
+|managemenu|/menus/* |DELETE|true|
+||||
+|others|/menus/* |GET|false|
+|others|/menus/* |PATCH|false|
+|others|/menus/* |POST|false|
+|others|/menus/* |DELETE|false|
