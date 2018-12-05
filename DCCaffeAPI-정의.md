@@ -135,6 +135,7 @@ Content-Type: application/json;charset=UTF-8
 {
   "receipt_id": "0001",
   "name": "홍길동",
+  "company": "digicap",
   "date": "2018-11-12T14:30:20+0900"
 }
 ```
