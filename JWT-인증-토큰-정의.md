@@ -45,18 +45,18 @@ _Payload_
 
 ※  계정의 타입 정도의 의미로 사용
 
-* "admin" (all access)
-* "operator" (partial access)
-* "user" (only read access)
+* ~~"admin"~~ "ADMIN" (all access) / 내부코드 : 1000
+* ~~"operator"~~ "OPERATOR" (partial access) / 내부코드 : 2000
+* ~~"user"~~ "USER" (only read access) / 내부코드 : 3000
 
 ### grants
 
 ※  접근 권한의 종류
 
-* "manageuser"
-* "managemenu"
-* "viewstatistics"
-* "manageadmin"
+* ~~"manageuser"~~ "ROLES_MANAGEUSER"
+* ~~"managemenu"~~ "ROLES_MANAGEMENT"
+* ~~"viewstatistics"~~ "ROLES_VIEWSTATISTICS"
+* ~~"manageadmin"~~ "ROLES_MANAGEADMIN"
 
 ### company
 
