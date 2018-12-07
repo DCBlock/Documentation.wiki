@@ -43,7 +43,7 @@ _Payload_
 * user id
 ### ~~roles~~ scope
 
-※  계정의 타입 정도의 의미로 사용
+※  인증(authentication)된 사용자의 데이터 접근 범위 제한
 
 * ~~"admin"~~ "ADMIN" (all access) / 내부코드 : 1000
 * ~~"operator"~~ "OPERATOR" (partial access) / 내부코드 : 2000
@@ -51,7 +51,7 @@ _Payload_
 
 ### ~~grants~~ authorities
 
-※  접근 권한의 종류
+※  인증(authentication)된 사용자의 인가(authorization) 수준
 
 * ~~"manageuser"~~ "ROLE_MANAGEUSER"
 * ~~"managemenu"~~ "ROLE_MANAGEMENT"
