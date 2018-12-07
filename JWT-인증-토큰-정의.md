@@ -26,9 +26,9 @@ _Payload_
         // 각 API에서 누가 먼짓을 했는지 책임추적을 위해 로깅을 할 경우 필요로 예상
 	"id":"cheery",    
         // 해당 사용자의 역할  
-	"roles":["operator"],
+	"scope":"operator",
         // 해당 사용자의 허용되는 권한
-	"grants":[manageuser, managemenu, viewstatiscs, manageadmin], 
+	"authorities":[ROLE_MANAGEUSER, ROLE_MANAGEMENT, ROLE_VIEWSTATISTICS, ROLE_MANAGEADMIN], 
         // 해당 사용자의 소속
 	"company":"digicap"  
 }
@@ -41,7 +41,7 @@ _Payload_
 ## Private Claims
 ### id
 * user id
-### roles
+### ~~roles~~ scope
 
 ※  계정의 타입 정도의 의미로 사용
 
@@ -49,14 +49,14 @@ _Payload_
 * ~~"operator"~~ "OPERATOR" (partial access) / 내부코드 : 2000
 * ~~"user"~~ "USER" (only read access) / 내부코드 : 3000
 
-### grants
+### ~~grants~~ authorities
 
 ※  접근 권한의 종류
 
-* ~~"manageuser"~~ "ROLES_MANAGEUSER"
-* ~~"managemenu"~~ "ROLES_MANAGEMENT"
-* ~~"viewstatistics"~~ "ROLES_VIEWSTATISTICS"
-* ~~"manageadmin"~~ "ROLES_MANAGEADMIN"
+* ~~"manageuser"~~ "ROLE_MANAGEUSER"
+* ~~"managemenu"~~ "ROLE_MANAGEMENT"
+* ~~"viewstatistics"~~ "ROLE_VIEWSTATISTICS"
+* ~~"manageadmin"~~ "ROLE_MANAGEADMIN"
 
 ### company
 
