@@ -63,7 +63,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 {
   "access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3...(중략)...6InBpZFJBZ3hhK01RPSJ9.8c2eTL8oCgVUNj3WSD1OMxbnxKWzr36vhaHbB3Ozg2U",
-  "token_type":"bearer",
+  "token_type":"Bearer",
   "expires_at":1512448740,
 }
 ```
