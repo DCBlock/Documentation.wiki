@@ -125,6 +125,14 @@ Content-Type: application/json;charset=UTF-8
 ***
 ### 영수증 번호 요청
 구매를 위한 영수증 번호를 요청한다. 
+
+**RFCard ID값 변환 규칙**
+> ID (Decimal): 
+>3399775588
+>
+> rfid with SHA256 (String): 
+> 665912DA70E7989D466A98AAE10DE30260DD51AB380643026DF25646EB94264B
+
 ```
 POST /purchases/purchase/receipt/id
 ```
@@ -133,11 +141,6 @@ POST /purchases/purchase/receipt/id
 키 | 설명 | 타입
 -|-|-
 rfid|rfid 정수 값을 sha256() 해쉬 코드 문자열|string
-
-```
-ID (Decimal): 3399775588
-rfid with SHA256 (String): 665912DA70E7989D466A98AAE10DE30260DD51AB380643026DF25646EB94264B
-```
 
 ```json
 {
