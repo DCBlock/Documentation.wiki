@@ -134,6 +134,11 @@ POST /purchases/purchase/receipt/id
 -|-|-
 rfid|rfid 정수 값을 sha256() 해쉬 코드 문자열|string
 
+```
+ID (Decimal): 3399775588
+rfid with SHA256 (String): 665912DA70E7989D466A98AAE10DE30260DD51AB380643026DF25646EB94264B
+```
+
 ```json
 {
   "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
