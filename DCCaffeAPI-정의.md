@@ -57,6 +57,12 @@ reason|string|에러 이유
 GET /menus
 ```
 #### Response Example
+
+키 | 설명 | 타입
+-|-|-
+category|카테고리 코드|integer
+code|메뉴 코드|integer
+
 ```json
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
@@ -123,6 +129,11 @@ Content-Type: application/json;charset=UTF-8
 POST /purchases/purchase/receipt/id
 ```
 #### Request Body
+
+키 | 설명 | 타입
+-|-|-
+rfid|rfid 정수 값을 sha256() 해쉬 코드 문자열|string
+
 ```json
 {
   "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
