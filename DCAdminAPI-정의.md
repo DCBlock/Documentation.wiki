@@ -227,7 +227,20 @@ Content-Type: application/json;charset=UTF-8
   "reason": "success"
 }
 ```
+
 ### 회원정보 등록
+
+**RFCard ID값 변환 규칙**
+
+등록 과정에서 sha256된 id 값을 전송하여 backend에 저장/관리 하도록 한다.
+이후에 backend에서 rfid 관련 입/출력은 sha256(rfid)를 해쉬코드를 사용하도록 한다.
+
+> ID (Decimal):
+> 3399775588
+>
+> rfid with SHA256 (String): 
+> 665912DA70E7989D466A98AAE10DE30260DD51AB380643026DF25646EB94264B
+
 ```
 POST /api/users
 ```
