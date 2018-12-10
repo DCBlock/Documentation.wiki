@@ -41,22 +41,22 @@ _Payload_
 ## Private Claims
 ### id
 * user id
-### ~~roles~~ scope
+### scope
 
 ※  인증(authentication)된 사용자의 인가(authorization) 수준
 
-* ~~"admin"~~ "ADMIN" (all access) / 내부코드 : 1000
-* ~~"operator"~~ "OPERATOR" (partial access) / 내부코드 : 2000
-* ~~"user"~~ "USER" (only read access) / 내부코드 : 3000
+* "ADMIN" (all access) / 내부코드 : 1000
+* "OPERATOR" (partial access) / 내부코드 : 2000
+* "USER" (only read access) / 내부코드 : 3000
 
 ### ~~grants~~ authorities
 
 ※  인증(authentication)된 사용자의 데이터 접근 범위 제한
 
-* ~~"manageuser"~~ "ROLE_MANAGEUSER"
-* ~~"managemenu"~~ "ROLE_MANAGEMENT"
-* ~~"viewstatistics"~~ "ROLE_VIEWSTATISTICS"
-* ~~"manageadmin"~~ "ROLE_MANAGEADMIN"
+* "ROLE_MANAGEUSER"
+* "ROLE_MANAGEMENT"
+* "ROLE_VIEWSTATISTICS"
+* "ROLE_MANAGEADMIN"
 
 ### company
 
