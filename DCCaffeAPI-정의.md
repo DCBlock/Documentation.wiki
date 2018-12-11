@@ -585,7 +585,7 @@ Content-Type: application/json;charset=UTF-8
 
 ***
 
-### 구매한 총액 요청   
+### 누적 총액 요청
 > 사용자가 일정 기간 동안 구매한 총액, 할인된 금액 정보를 요청한다.
 
 ```
