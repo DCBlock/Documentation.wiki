@@ -556,6 +556,7 @@ PATCH /menus/{category}
 [
   {
     "order": 0,
+    "code": 1,
     "name_en": "americano",
     "name_kr": "아메리카노",
     "price": 2500,
@@ -566,6 +567,7 @@ PATCH /menus/{category}
   },
   {
     "order": 1,
+    "code": 2,
     "name_en": "americano latte",
     "name_kr": "아메리카노 라떼",
     "price": 3500,
