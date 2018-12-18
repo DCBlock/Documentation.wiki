@@ -1,3 +1,4 @@
+
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -52,6 +53,7 @@ reason|string|에러 이유
   * [메뉴 수정](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%88%98%EC%A0%95) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 취소 승인](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%8A%B9%EC%9D%B8%EB%B0%B1%EC%98%A4%ED%94%BC%EC%8A%A4%EC%97%90%EC%84%9C%EB%A7%8C-%EA%B0%80%EB%8A%A5) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * 구매 목록 조회
+  * 구매취소 목록 조회
 * deprecated
   * ~[사용자 정보 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C)~
 
@@ -624,3 +626,70 @@ HTTP/1.1 200 OK
   "total_dc_price": 15000
 }
 ```
+*** 
+### 구매취소 목록 조회
+> 특정기간(after ~ before) 동안 구매취소요청 목록을 조회한다.
+
+```
+GET /purchases/purchase/search?after=1545004800&before=1545058800&filter=1
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: after <= 대상<= before
+
+**Name**        |**Type** |**Description**
+----------------|---------|---------------
+`after`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`before` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`filter` |int|**필수**. 1:구매취소
+
+#### Response Body
+```json
+HTTP/1.1 200 OK
+{
+  "1545004800": [ // !!!주의 문자열(JSON의 Key), 2018년 12월 17일 월요일 오전 12:00:00
+    {
+      "0008": [ // receipt_id
+        {
+          "menu_name_kr": "아메리카노",
+          "price": 1000,
+          "dc_price": 2000,
+          "type": "HOT",
+          "size": "REGULAR",
+          "count": 5,
+          "receipt_status": 2,
+          "purchase_date": 1543810399,
+          "cancel_date": 1545004800
+        },
+        {
+          "category": 200,
+          "code": 8,
+          "price": 1500,
+          "type": "HOT",
+          "size": "REGULAR",
+          "count": 1,
+          "receipt_status": 2,
+          "purchase_date": 1543810399,
+          "cancel_date": 1545004800
+        }
+      ]
+    }
+  ],
+  "1545058800": [ // !!!주의 문자열(JSON의 Key), 2018년 12월 18일 화요일 오전 12:00:00
+    {
+      "0003": [ // receipt_id
+        {
+          "category": 100,
+          "code": 1,
+          "price": 1000,
+          "type": "HOT",
+          "size": "REGULAR",
+          "count": 5,
+          "receipt_status": 2,
+          "purchase_date": 1543810399,
+          "cancel_date": 1545058800
+        }
+      ]
+    }
+  ]
+}
