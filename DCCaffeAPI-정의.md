@@ -4,6 +4,11 @@
 ```
 Accept: application/vnd.digicap.v1+json
 ```
+## API Header
+* 요청 API 중에서 Body에 json 데이터를 전달하는 경우에는 아래와 같이 Content-Type을 설정한다.
+```
+Content-Type: application/json; charset=utf-8
+```
 
 ## API URL 구조
 * Caffe Server API URL 구조는 IP:PORT/api/caffe/{상세URL} 이다.
