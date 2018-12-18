@@ -70,7 +70,7 @@ code|메뉴 코드|integer
 
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "Coffee": [
     {
@@ -155,7 +155,7 @@ rfid|rfid 정수 값을 sha256() 해쉬 코드 문자열|string
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "receipt_id": "0001",
   "name": "홍길동",
@@ -196,7 +196,7 @@ POST /purchases/purchase/receipt/{receipt_id}
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "total_price": 25000,
   "total_dc_price": 15000,
@@ -217,7 +217,7 @@ receipt_id |string | **필수**. 영수증 id
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "purchase_cancels": [
     {
@@ -254,7 +254,7 @@ purchaseDate |timestamp|**필수**. 구매한 날짜 [Unix Timestam](https://www
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "purchase_canceleds": [
     {
@@ -307,7 +307,7 @@ http://IP:PORT/api/caffe/users?email=hong@digicap.com
 #### Response Example
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "index": 7,
   "name": "홍길동",
@@ -327,7 +327,7 @@ GET /categories
 #### Response Example
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 [
     {
         "name": "Coffee",
@@ -365,7 +365,7 @@ POST /purchases/temporary
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "uri": "http://10.51.6.20:8080/my_order/5a2f82dd-5218-4fb9-8f51-2503314c83b3"
 }
@@ -385,7 +385,7 @@ GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "name": "홍길동",
   "total": 6000,
@@ -423,7 +423,7 @@ DELETE /categories/{code}
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "name": "한글메뉴",
   "code": 800,
@@ -447,7 +447,7 @@ POST /categories
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "name": "Coffee",
   "code": 24,
@@ -465,7 +465,7 @@ DELETE /menus/{category}/{code}
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {}
 ```
 
@@ -492,7 +492,7 @@ POST /menus
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "category": 100,
   "code": 24,
@@ -537,7 +537,7 @@ PATCH /categories
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {}
 ```
 
@@ -586,7 +586,7 @@ PATCH /menus/{category}
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {}
 ```
 
@@ -610,7 +610,7 @@ GET /purchases/purchase/rfid/e8fcbceae80a396147347c3051a6cce0884e457e90929699d4d
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
+Content-Type: application/json; charset=utf-8
 {
   "name": "홍길동",
   "total_price": 25000,
