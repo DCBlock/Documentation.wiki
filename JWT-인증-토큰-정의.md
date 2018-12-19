@@ -45,9 +45,9 @@ _Payload_
 
 ※  인증(authentication)된 사용자의 인가(authorization) 수준
 
-* "ADMIN" (all access) / 내부코드 : 1000
-* "OPERATOR" (partial access) / 내부코드 : 2000
-* "USER" (only read access) / 내부코드 : 3000
+* "ADMIN" (all access)
+* "OPERATOR" (partial access)
+* "USER" (only read access)
 
 ### ~~grants~~ authorities
 
