@@ -30,6 +30,14 @@ reason|string|에러 이유
 ## JWT 인증 토큰 정의
 - [JWT 인증 토큰 정의](https://github.com/dcblock/wiki/wiki/JWT-인증-토큰-정의)
 
+## Account Sample
+|ID|Password|SCOPE|
+|--|--------|-----|
+|admin|admin1234|ADMIN|
+|cheery|cheery|OPERATOR|
+|covision|covision|OPERATOR|
+|testuser|testuser|USER|
+
 ## API 목록
 
 * Admin API
