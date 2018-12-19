@@ -1,6 +1,7 @@
 
 
 
+
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -644,7 +645,7 @@ GET /purchases/purchase/search?after=1545004800&before=1545058800&filter=1
 ----------------|---------|---------------
 `after`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `before` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`filter` |int|**필수**. 1:구매취소
+`filter` |int|**필수**. 3:구매취소요청&구매취소완료
 
 #### Response Body
 ```json
@@ -713,7 +714,7 @@ GET /purchases/purchase/search?after=1545004800&before=1545058800&filter=-1&user
 ----------------|---------|---------------
 `after`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `before` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`filter` |int|**필수**. -1:구매, 구매취소요청, 구매취소승인 포함
+`filter` |int|**필수**. -1:전체
 `user_index` |int|**필수**. 사용자의 Record Index
 
 #### Response Body
