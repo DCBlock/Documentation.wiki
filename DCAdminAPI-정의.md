@@ -112,7 +112,7 @@ Content-Type: application/json;charset=UTF-8
   "name" : "Jung",
   "email" : "manager2@digicaps.com",
   "company" : "DigiCAP",
-  "permission" : 2
+  "scope" : "OPERATOR"
 }
 ```
 #### Response Body
@@ -142,7 +142,7 @@ Content-Type: application/json;charset=UTF-8
   "name": "Admin",
   "email": "admin@digicaps.com",
   "company": "DigiCAP",
-  "permission": 1,
+  "scope": "ADMIN",
   "regdate": 1542710060340,
   "updatedate": 1542710060340
 }
@@ -164,7 +164,7 @@ Content-Type: application/json;charset=UTF-8
             "name": "Admin",
             "email": "admin@digicaps.com",
             "company": "DigiCAP",
-            "permission": 1,
+            "scope": "ADMIN",
             "regdate": 1542710060340,
             "updatedate": 1542710060340
         },
@@ -175,7 +175,7 @@ Content-Type: application/json;charset=UTF-8
             "name": "Kim",
             "email": "manager@digicaps.com",
             "company": "DigiCAP",
-            "permission": 2,
+            "scope": "OPERATOR",
             "regdate": 1542781565825,
             "updatedate": 1542782304799
         }
@@ -196,7 +196,7 @@ Content-Type: application/json;charset=UTF-8
   "name" : "Kim",
   "email" : "manager@digicaps.com",
   "company" : "DigiCAP",
-  "permission" : 2
+  "scope" : "OPERATOR"
 }
 ```
 
