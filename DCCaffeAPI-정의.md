@@ -1,7 +1,3 @@
-
-
-
-
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -666,9 +662,9 @@ HTTP/1.1 200 OK
           "cancel_date": 1545004800
         },
         {
-          "category": 200,
-          "code": 8,
-          "price": 1500,
+          "menu_name_kr": "아메리카노",
+          "price": 1000,
+          "dc_price": 2000,
           "type": "HOT",
           "size": "REGULAR",
           "count": 1,
@@ -683,9 +679,9 @@ HTTP/1.1 200 OK
     {
       "0003": [ // receipt_id
         {
-          "category": 100,
-          "code": 1,
+          "menu_name_kr": "아메리카노",
           "price": 1000,
+          "dc_price": 2000,
           "type": "HOT",
           "size": "REGULAR",
           "count": 5,
@@ -736,9 +732,9 @@ HTTP/1.1 200 OK
           "cancel_date": 1545004800
         },
         {
-          "category": 200,
-          "code": 8,
+          "menu_name_kr": "아메리카노",
           "price": 1500,
+          "dc_price": 2000,
           "type": "HOT",
           "size": "REGULAR",
           "count": 1,
