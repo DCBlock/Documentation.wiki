@@ -363,8 +363,8 @@ POST /purchases/temporary
 Content-Type: application/json; charset=utf-8
 {
   "rfid": "SHA256(1111122222)",
-  "purchase_before": 1543372880,
-  "purchase_after": 1543372880
+  "purchase_after": 1541691917,
+  "purchase_before": 1544037517
 }
 ```
 #### Response Body
