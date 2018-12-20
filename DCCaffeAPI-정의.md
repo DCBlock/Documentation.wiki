@@ -1,4 +1,5 @@
 
+
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -362,12 +363,13 @@ HTTP/1.1 200 OK
 POST /purchases/temporary
 ```
 #### Request Body
+> purchase_before < X < purchase_after
 ```json
 Content-Type: application/json; charset=utf-8
 {
   "rfid": "SHA256(1111122222)",
-  "purchase_after": 1541691917,
-  "purchase_before": 1544037517
+  "purchase_before": 1541691917,
+  "purchase_after": 1544037517
 }
 ```
 #### Response Body
@@ -608,11 +610,11 @@ HTTP/1.1 200 OK
 > 사용자가 일정 기간 동안 구매한 총액, 할인된 금액 정보를 요청한다.
 
 ```
-GET /purchases/purchase/rfid/e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24?purchaseBefore=1543372880&purchaseAfter=1543372880
+GET /purchases/purchase/rfid/e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24?purchaseBefore=1543372000&purchaseAfter=1543372880
 ```
 
 #### Parameter
-> 날짜 조회 적용 예시: purchaseAfter <= reg_date <= purchaseBefore
+> 날짜 조회 적용 예시: purchaseBefore <= reg_date <= purchaseAfter
 
 **Name**        |**Type** |**Description**
 ----------------|---------|---------------
@@ -631,14 +633,14 @@ HTTP/1.1 200 OK
 ```
 *** 
 ### 구매취소 목록 조회
-> 특정기간(after ~ before) 동안 구매취소요청 목록을 조회한다.
+> 특정기간(before < X < after) 동안 구매취소요청 목록을 조회한다.
 
 ```
-GET /purchases/purchase/search?after=1545004800&before=1545058800&filter=1
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=1
 ```
 
 #### Parameter
-> 날짜 조회 적용 예시: after <= 대상<= before
+> 날짜 조회 적용 예시: before <= 대상<= after
 
 **Name**        |**Type** |**Description**
 ----------------|---------|---------------
@@ -707,10 +709,10 @@ HTTP/1.1 200 OK
 ***
 
 ### 사용자 구매 목록 조회
-> 특정기간(after ~ before) 동안 특정 사용자의 구매 목록을 조회한다.
+> 특정기간(before < x after) 동안 특정 사용자의 구매 목록을 조회한다.
 
 ```
-GET /purchases/purchase/search?after=1545004800&before=1545058800&filter=-1&user_index=28
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user_index=28
 ```
 
 #### Parameter
@@ -718,8 +720,8 @@ GET /purchases/purchase/search?after=1545004800&before=1545058800&filter=-1&user
 
 **Name**        |**Type** |**Description**
 ----------------|---------|---------------
-`after`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`before` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `filter` |int|**필수**. -1:전체
 `user_index` |int|**필수**. 사용자의 Record Index
 
