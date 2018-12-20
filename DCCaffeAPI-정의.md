@@ -648,53 +648,60 @@ GET /purchases/purchase/search?after=1545004800&before=1545058800&filter=1
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-{
-  "1545004800": [ // !!!주의 문자열(JSON의 Key), 2018년 12월 17일 월요일 오전 12:00:00
+[
     {
-      "0008": [ // receipt_id
-        {
-          "menu_name_kr": "아메리카노",
-          "price": 1000,
-          "dc_price": 2000,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 5,
-          "receipt_status": 2,
-          "purchase_date": 1543810399,
-          "cancel_date": 1545004800
-        },
-        {
-          "menu_name_kr": "아메리카노",
-          "price": 1000,
-          "dc_price": 2000,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 1,
-          "receipt_status": 2,
-          "purchase_date": 1543810399,
-          "cancel_date": 1545004800
-        }
-      ]
-    }
-  ],
-  "1545058800": [ // !!!주의 문자열(JSON의 Key), 2018년 12월 18일 화요일 오전 12:00:00
+        "date": 1544437417801,
+        "receipt_id": 1,
+        "menu_name_kr": "에스프레소",
+        "price": 2500,
+        "dc_price": 0,
+        "type": "HOT",
+        "size": "REGULAR",
+        "count": 5,
+        "receipt_status": 1,
+        "purchase_date": 1544437313144,
+        "cancel_date": 1544437417801
+    },
     {
-      "0003": [ // receipt_id
-        {
-          "menu_name_kr": "아메리카노",
-          "price": 1000,
-          "dc_price": 2000,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 5,
-          "receipt_status": 2,
-          "purchase_date": 1543810399,
-          "cancel_date": 1545058800
-        }
-      ]
+        "date": 1544437417801,
+        "receipt_id": 1,
+        "menu_name_kr": "인디안 차이라떼",
+        "price": 3000,
+        "dc_price": 0,
+        "type": "HOT",
+        "size": "REGULAR",
+        "count": 1,
+        "receipt_status": 1,
+        "purchase_date": 1544437313147,
+        "cancel_date": 1544437417801
+    },
+    {
+        "date": 1543826130280,
+        "receipt_id": 4,
+        "menu_name_kr": "에스프레소",
+        "price": 2500,
+        "dc_price": 0,
+        "type": "HOT",
+        "size": "REGULAR",
+        "count": 5,
+        "receipt_status": 2,
+        "purchase_date": 1543821578827,
+        "cancel_date": 1543821615786
+    },
+    {
+        "date": 1543826130280,
+        "receipt_id": 4,
+        "menu_name_kr": "인디안 차이라떼",
+        "price": 3000,
+        "dc_price": 0,
+        "type": "ICED",
+        "size": "SMALL",
+        "count": 1,
+        "receipt_status": 2,
+        "purchase_date": 1543821578830,
+        "cancel_date": 1543821615786
     }
-  ]
-}
+]
 ```
 ***
 
@@ -718,51 +725,58 @@ GET /purchases/purchase/search?after=1545004800&before=1545058800&filter=-1&user
 #### Response Body
 ```json
 HTTP/1.1 200 OK
-{
-  "1545004800": [ // !!!주의 문자열(JSON의 Key), 2018년 12월 17일 월요일 오전 12:00:00
+[
     {
-      "0008": [ // receipt_id
-        {
-          "menu_name_kr": "아메리카노",
-          "price": 1000,
-          "dc_price": 2000,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 5,
-          "receipt_status": 2,
-          "purchase_date": 1543810399,
-          "cancel_date": 1545004800
-        },
-        {
-          "menu_name_kr": "아메리카노",
-          "price": 1500,
-          "dc_price": 2000,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 1,
-          "receipt_status": 2,
-          "purchase_date": 1543810399,
-          "cancel_date": 1545004800
-        }
-      ]
-    }
-  ],
-  "1545058800": [ // !!!주의 문자열(JSON의 Key), 2018년 12월 18일 화요일 오전 12:00:00
+        "date": 1544437417801,
+        "receipt_id": 1,
+        "menu_name_kr": "에스프레소",
+        "price": 2500,
+        "dc_price": 0,
+        "type": "HOT",
+        "size": "REGULAR",
+        "count": 5,
+        "receipt_status": 1,
+        "purchase_date": 1544437313144,
+        "cancel_date": 1544437417801
+    },
     {
-      "0003": [ // receipt_id
-        {
-          "category": 100,
-          "code": 1,
-          "price": 1000,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 5,
-          "receipt_status": 2,
-          "purchase_date": 1543810399,
-          "cancel_date": 1545058800
-        }
-      ]
+        "date": 1544437417801,
+        "receipt_id": 1,
+        "menu_name_kr": "인디안 차이라떼",
+        "price": 3000,
+        "dc_price": 0,
+        "type": "HOT",
+        "size": "REGULAR",
+        "count": 1,
+        "receipt_status": 1,
+        "purchase_date": 1544437313147,
+        "cancel_date": 1544437417801
+    },
+    {
+        "date": 1543826130280,
+        "receipt_id": 4,
+        "menu_name_kr": "에스프레소",
+        "price": 2500,
+        "dc_price": 0,
+        "type": "HOT",
+        "size": "REGULAR",
+        "count": 5,
+        "receipt_status": 2,
+        "purchase_date": 1543821578827,
+        "cancel_date": 1543821615786
+    },
+    {
+        "date": 1543826130280,
+        "receipt_id": 4,
+        "menu_name_kr": "인디안 차이라떼",
+        "price": 3000,
+        "dc_price": 0,
+        "type": "ICED",
+        "size": "SMALL",
+        "count": 1,
+        "receipt_status": 2,
+        "purchase_date": 1543821578830,
+        "cancel_date": 1543821615786
     }
-  ]
-}
+]
 ```
