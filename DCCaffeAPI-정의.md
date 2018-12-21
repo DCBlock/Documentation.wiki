@@ -1,5 +1,3 @@
-
-
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -58,6 +56,7 @@ reason|string|에러 이유
   * 구매 목록 조회
   * [구매취소 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4%EC%B7%A8%EC%86%8C-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [사용자 구매 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B5%AC%EB%A7%A4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [사용자의 기간별 정산 조회]()![](https://img.shields.io/badge/status-up-brightgreen.svg)
 * deprecated
   * ~[사용자 정보 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C)~
 
@@ -677,32 +676,6 @@ HTTP/1.1 200 OK
         "receipt_status": 1,
         "purchase_date": 1544437313147,
         "cancel_date": 1544437417801
-    },
-    {
-        "date": 1543826130280,
-        "receipt_id": 4,
-        "menu_name_kr": "에스프레소",
-        "price": 2500,
-        "dc_price": 0,
-        "type": "HOT",
-        "size": "REGULAR",
-        "count": 5,
-        "receipt_status": 2,
-        "purchase_date": 1543821578827,
-        "cancel_date": 1543821615786
-    },
-    {
-        "date": 1543826130280,
-        "receipt_id": 4,
-        "menu_name_kr": "인디안 차이라떼",
-        "price": 3000,
-        "dc_price": 0,
-        "type": "ICED",
-        "size": "SMALL",
-        "count": 1,
-        "receipt_status": 2,
-        "purchase_date": 1543821578830,
-        "cancel_date": 1543821615786
     }
 ]
 ```
@@ -716,7 +689,7 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user
 ```
 
 #### Parameter
-> 날짜 조회 적용 예시: after <= 검색 대상<= before
+> 날짜 조회 적용 예시: before <= 검색 대상<= after
 
 **Name**        |**Type** |**Description**
 ----------------|---------|---------------
@@ -754,32 +727,48 @@ HTTP/1.1 200 OK
         "receipt_status": 1,
         "purchase_date": 1544437313147,
         "cancel_date": 1544437417801
-    },
-    {
-        "date": 1543826130280,
-        "receipt_id": 4,
-        "menu_name_kr": "에스프레소",
-        "price": 2500,
-        "dc_price": 0,
-        "type": "HOT",
-        "size": "REGULAR",
-        "count": 5,
-        "receipt_status": 2,
-        "purchase_date": 1543821578827,
-        "cancel_date": 1543821615786
-    },
-    {
-        "date": 1543826130280,
-        "receipt_id": 4,
-        "menu_name_kr": "인디안 차이라떼",
-        "price": 3000,
-        "dc_price": 0,
-        "type": "ICED",
-        "size": "SMALL",
-        "count": 1,
-        "receipt_status": 2,
-        "purchase_date": 1543821578830,
-        "cancel_date": 1543821615786
     }
 ]
+```
+***
+### 사용자의 기간별 정산 조회
+> 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
+```
+GET /api/caffe/settlement/report?before=1514732400&after=1546225199&user_index=28
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 조회 대상<= after
+
+**Name**        |**Type** |**Description**
+----------------|---------|---------------
+`before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`user_index` |int|**필수**. 사용자의 Record Index
+
+#### Response Body
+```json
+HTTP/1.1 200 OK
+{
+    "name": "슈퍼맨",
+    "total_price": 12500,
+    "total_dc_price": 5000,
+    "before_date": 1514732400000,
+    "after_date": 1546225199000,
+    "purchases": [
+        {
+            "date": 1544437417801,
+            "receipt_id": "0001",
+            "menu_name_kr": "에스프레소",
+            "price": 2500,
+            "dc_price": 1000,
+            "type": "HOT",
+            "size": "REGULAR",
+            "count": 5,
+            "receipt_status": 1,
+            "purchase_date": 1544437313144,
+            "cancel_date": 1544437417801
+        }
+    ]
+}
 ```
