@@ -652,7 +652,7 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=1
 HTTP/1.1 200 OK
 [
     {
-        "date": 1544437417801,
+        "date": 1544437417,
         "receipt_id": 1,
         "menu_name_kr": "에스프레소",
         "price": 2500,
@@ -661,11 +661,11 @@ HTTP/1.1 200 OK
         "size": "REGULAR",
         "count": 5,
         "receipt_status": 1,
-        "purchase_date": 1544437313144,
-        "cancel_date": 1544437417801
+        "purchase_date": 1544437313,
+        "cancel_date": 1544437417
     },
     {
-        "date": 1544437417801,
+        "date": 1544437417,
         "receipt_id": 1,
         "menu_name_kr": "인디안 차이라떼",
         "price": 3000,
@@ -674,8 +674,8 @@ HTTP/1.1 200 OK
         "size": "REGULAR",
         "count": 1,
         "receipt_status": 1,
-        "purchase_date": 1544437313147,
-        "cancel_date": 1544437417801
+        "purchase_date": 1544437313,
+        "cancel_date": 1544437417
     }
 ]
 ```
@@ -703,7 +703,7 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user
 HTTP/1.1 200 OK
 [
     {
-        "date": 1544437417801,
+        "date": 1544437417,
         "receipt_id": 1,
         "menu_name_kr": "에스프레소",
         "price": 2500,
@@ -712,11 +712,11 @@ HTTP/1.1 200 OK
         "size": "REGULAR",
         "count": 5,
         "receipt_status": 1,
-        "purchase_date": 1544437313144,
-        "cancel_date": 1544437417801
+        "purchase_date": 1544437313,
+        "cancel_date": 1544437417
     },
     {
-        "date": 1544437417801,
+        "date": 1544437417,
         "receipt_id": 1,
         "menu_name_kr": "인디안 차이라떼",
         "price": 3000,
@@ -725,8 +725,8 @@ HTTP/1.1 200 OK
         "size": "REGULAR",
         "count": 1,
         "receipt_status": 1,
-        "purchase_date": 1544437313147,
-        "cancel_date": 1544437417801
+        "purchase_date": 1544437313,
+        "cancel_date": 1544437417
     }
 ]
 ```
@@ -753,11 +753,11 @@ HTTP/1.1 200 OK
     "name": "슈퍼맨",
     "total_price": 12500,
     "total_dc_price": 5000,
-    "before_date": 1514732400000,
-    "after_date": 1546225199000,
+    "before_date": 1514732400,
+    "after_date": 1546225199,
     "purchases": [
         {
-            "date": 1544437417801,
+            "date": 1544437417,
             "receipt_id": "0001",
             "menu_name_kr": "에스프레소",
             "price": 2500,
@@ -766,8 +766,8 @@ HTTP/1.1 200 OK
             "size": "REGULAR",
             "count": 5,
             "receipt_status": 1,
-            "purchase_date": 1544437313144,
-            "cancel_date": 1544437417801
+            "purchase_date": 1544437313,
+            "cancel_date": 1544437417
         }
     ]
 }
