@@ -180,6 +180,7 @@ POST /purchases/purchase/receipt/{receipt_id}
 ```json
 Content-Type: application/json; charset=utf-8
 {
+  "purchase_type": 0, // 0: 월말구매, 1: 손님구매
   "purchases": [
     {
       "category": 100,
@@ -210,7 +211,6 @@ HTTP/1.1 200 OK
   "purchased_date": "2018-11-12T13:12:12+0900"
 }
 ```
-
 ***
 ### 구매 취소 요청
 요청한 구매에 대해 취소를 요청한다.
@@ -246,7 +246,6 @@ HTTP/1.1 200 OK
   ]
 }
 ```
- 
 ***
 ### 구매 취소 승인(백오피스에서만 가능)
 사용자가 구매 취소를 요청에 대해 승인한다. 
@@ -283,11 +282,6 @@ HTTP/1.1 200 OK
   ]
 }
 ```
-
-***
-### 구매 취소 요청한 목록 조회
-필요하지 하지 않을까?
-
 ***
 ### 사용자 정보 조회
 사용자의 정보를 조회한다.
