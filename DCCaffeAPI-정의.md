@@ -635,7 +635,7 @@ HTTP/1.1 200 OK
 > 특정기간(before < X < after) 동안 구매취소요청 목록을 조회한다.
 
 ```
-GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=1
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3
 ```
 
 #### Parameter
@@ -662,7 +662,8 @@ HTTP/1.1 200 OK
         "count": 5,
         "receipt_status": 1,
         "purchase_date": 1544437313,
-        "cancel_date": 1544437417
+        "cancel_date": 1544437417,
+        "purchase_type": 0
     },
     {
         "date": 1544437417,
@@ -675,7 +676,8 @@ HTTP/1.1 200 OK
         "count": 1,
         "receipt_status": 1,
         "purchase_date": 1544437313,
-        "cancel_date": 1544437417
+        "cancel_date": 1544437417,
+        "purchase_type": 1
     }
 ]
 ```
