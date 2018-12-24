@@ -177,10 +177,14 @@ HTTP/1.1 200 OK
 POST /purchases/purchase/receipt/{receipt_id}
 ```
 #### Request Body
+Key          |Type |Description
+-------------|-----|----------------------
+purchase_type|int  |0: 월말구매, 1: 손님구매
+
 ```json
 Content-Type: application/json; charset=utf-8
 {
-  "purchase_type": 0, // 0: 월말구매, 1: 손님구매
+  "purchase_type": 0,
   "purchases": [
     {
       "category": 100,
