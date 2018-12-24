@@ -405,7 +405,8 @@ HTTP/1.1 200 OK
       "type": "HOT",
       "size": "REGULAR",
       "count": 5,
-      "menu_name_kr": "카라멜 마끼아또"
+      "menu_name_kr": "카라멜 마끼아또",
+      "purchase_type": 0
     },
     {
       "code": 8,
@@ -414,7 +415,8 @@ HTTP/1.1 200 OK
       "type": "HOT",
       "size": "REGULAR",
       "count": 1,
-      "menu_name_kr": "인디안 차이라떼"
+      "menu_name_kr": "인디안 차이라떼",
+      "purchase_type": 1
     }
   ]
 }
