@@ -713,7 +713,8 @@ HTTP/1.1 200 OK
         "count": 5,
         "receipt_status": 1,
         "purchase_date": 1544437313,
-        "cancel_date": 1544437417
+        "cancel_date": 1544437417,
+        "purchase_type": 0
     },
     {
         "date": 1544437417,
@@ -726,7 +727,8 @@ HTTP/1.1 200 OK
         "count": 1,
         "receipt_status": 1,
         "purchase_date": 1544437313,
-        "cancel_date": 1544437417
+        "cancel_date": 1544437417,
+        "purchase_type": 1
     }
 ]
 ```
@@ -767,7 +769,8 @@ HTTP/1.1 200 OK
             "count": 5,
             "receipt_status": 1,
             "purchase_date": 1544437313,
-            "cancel_date": 1544437417
+            "cancel_date": 1544437417,
+            "purchase_type": 0
         }
     ]
 }
