@@ -1,3 +1,4 @@
+
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -746,7 +747,7 @@ HTTP/1.1 200 OK
 ]
 ```
 ***
-### 사용자의 기간별 정산 조회
+###  사용자의 상세 정산 조회
 > 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
 ```
 GET /api/caffe/settlement/report?before=1514732400&after=1546225199&user_index=28
@@ -788,4 +789,45 @@ HTTP/1.1 200 OK
         }
     ]
 }
+```
+***
+###  정산 목록 조회
+> 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
+```
+GET /api/caffe/settlement/reports?before=1514732400&after=1546225199
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 조회 대상<= after
+
+**Name**        |**Type** |**Description**
+----------------|---------|---------------
+`before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+
+
+#### Response Body
+```json
+HTTP/1.1 200 OK
+
+[
+  {
+    "name": "서상호",
+    "company": "digicap",
+    "email": "shseo@digicaps.com",
+    "total_price": 12500,
+    "total_dc_price": 5000,
+    "billing_amount": 7500,
+    "user_record_index": 12
+  },
+  {
+    "name": "슈퍼맨",
+    "company": "digicap",
+    "email": "superman@digicaps.com",
+    "total_price": 10000,
+    "total_dc_price": 5000,
+    "billing_amount": 5000,
+    "user_record_index": 28
+  }
+]
 ```
