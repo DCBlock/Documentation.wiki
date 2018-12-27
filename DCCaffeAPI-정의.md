@@ -1,4 +1,5 @@
 
+
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -226,6 +227,13 @@ PATCH /purchases/purchase/receipt/{receipt_id}/cancel
 Name       |Type   |Description
 -----------|-------|-----------------------------------
 receipt_id |string | **필수**. 영수증 id
+#### Request Body
+```json
+Content-Type: application/json; charset=utf-8
+{
+  "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
+}
+```
 #### Response Body
 ```json
 HTTP/1.1 200 OK
