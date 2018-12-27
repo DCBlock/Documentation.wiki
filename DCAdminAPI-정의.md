@@ -34,7 +34,7 @@ reason|string|에러 이유
 |ID|Password|SCOPE|
 |--|--------|-----|
 |admin|admin1234|ADMIN|
-|cheery|cheery|OPERATOR|
+|cherry|cherry|OPERATOR|
 |covision|covision|OPERATOR|
 |testuser|testuser|USER|
 
