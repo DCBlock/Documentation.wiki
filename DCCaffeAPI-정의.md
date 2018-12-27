@@ -1,3 +1,4 @@
+
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -163,7 +164,7 @@ Content-Type: application/json; charset=utf-8
 HTTP/1.1 200 OK
 
 {
-  "receipt_id": "0001",
+  "receipt_id": "000001",
   "name": "홍길동",
   "company": "digicap",
   "date": "2018-11-12T14:30:20+0900"
@@ -653,7 +654,7 @@ HTTP/1.1 200 OK
 [
     {
         "date": 1544437417,
-        "receipt_id": 1,
+        "receipt_id": "000001",
         "menu_name_kr": "에스프레소",
         "price": 2500,
         "dc_price": 0,
@@ -667,7 +668,7 @@ HTTP/1.1 200 OK
     },
     {
         "date": 1544437417,
-        "receipt_id": 1,
+        "receipt_id": "000001",
         "menu_name_kr": "인디안 차이라떼",
         "price": 3000,
         "dc_price": 0,
@@ -706,7 +707,7 @@ HTTP/1.1 200 OK
 [
     {
         "date": 1544437417,
-        "receipt_id": 1,
+        "receipt_id": "000001",
         "menu_name_kr": "에스프레소",
         "price": 2500,
         "dc_price": 0,
@@ -720,7 +721,7 @@ HTTP/1.1 200 OK
     },
     {
         "date": 1544437417,
-        "receipt_id": 1,
+        "receipt_id": "000001",
         "menu_name_kr": "인디안 차이라떼",
         "price": 3000,
         "dc_price": 0,
@@ -762,7 +763,7 @@ HTTP/1.1 200 OK
     "purchases": [
         {
             "date": 1544437417,
-            "receipt_id": "0001",
+            "receipt_id": "000001",
             "menu_name_kr": "에스프레소",
             "price": 2500,
             "dc_price": 1000,
