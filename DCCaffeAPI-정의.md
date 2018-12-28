@@ -1,5 +1,3 @@
-
-
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -644,7 +642,7 @@ HTTP/1.1 200 OK
 > 특정기간(before < X < after) 동안 구매취소요청 목록을 조회한다.
 
 ```
-GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&company=digicap
 ```
 
 #### Parameter
@@ -655,6 +653,7 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3
 `after`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `before` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `filter` |int|**필수**. 3:구매취소요청&구매취소완료
+`company` | string | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
 
 #### Response Body
 ```json
