@@ -1,3 +1,4 @@
+
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -794,7 +795,7 @@ HTTP/1.1 200 OK
 ###  정산 목록 조회
 > 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
 ```
-GET /api/caffe/settlement/reports?before=1543590000&after=1546268399
+GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=digicap
 ```
 
 #### Parameter
@@ -804,7 +805,7 @@ GET /api/caffe/settlement/reports?before=1543590000&after=1546268399
 ----------------|---------|---------------
 `before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-
+`company` | string | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
 
 #### Response Body
 ```json
