@@ -64,15 +64,15 @@ reason|string|에러 이유
 ***
 ### 메뉴 목록 조회
 카페에서 제공하는 모든 메뉴의 목록을 조회한다.
-```
+```http
 GET /menus
 ```
 #### Response Example
 
-키 | 설명 | 타입
--|-|-
+키      |설명         |타입
+--------|------------|-------
 category|카테고리 코드|integer
-code|메뉴 코드|integer
+code    |메뉴 코드    |integer
 
 ```json
 HTTP/1.1 200 OK
@@ -144,23 +144,24 @@ HTTP/1.1 200 OK
 > rfid with SHA256 (String): 
 > 665912DA70E7989D466A98AAE10DE30260DD51AB380643026DF25646EB94264B
 
-```
+```http
 POST /purchases/purchase/receipt/id
 ```
 #### Request Body
 
-키 | 설명 | 타입
--|-|-
+키  |설명                                  |타입
+----|--------------------------------------|-
 rfid|rfid 정수 값을 sha256() 해쉬 코드 문자열|string
 
-```json
+```http
 Content-Type: application/json; charset=utf-8
+
 {
   "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
 }
 ```
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -174,7 +175,7 @@ HTTP/1.1 200 OK
 ***
 ### 구매 요청
  구매를 요청한다.
-```
+```http
 POST /purchases/purchase/receipt/{receipt_id}
 ```
 #### Request Body
@@ -182,8 +183,9 @@ Key          |Type |Description
 -------------|-----|----------------------
 purchase_type|int  |0: ~월말구매~ 급여공제, 1: 손님구매
 
-```json
+```http
 Content-Type: application/json; charset=utf-8
+
 {
   "purchase_type": 0,
   "purchases": [
@@ -207,7 +209,7 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -219,7 +221,7 @@ HTTP/1.1 200 OK
 ***
 ### 구매 취소 요청
 요청한 구매에 대해 취소를 요청한다.
-```
+```http
 PATCH /purchases/purchase/receipt/{receipt_id}/cancel
 ```
 #### Parameter
@@ -227,14 +229,15 @@ Name       |Type   |Description
 -----------|-------|-----------------------------------
 receipt_id |string | **필수**. 영수증 id
 #### Request Body
-```json
+```http
 Content-Type: application/json; charset=utf-8
+
 {
   "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
 }
 ```
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -261,7 +264,7 @@ HTTP/1.1 200 OK
 ***
 ### 구매 취소 승인(백오피스에서만 가능)
 사용자가 구매 취소를 요청에 대해 승인한다. 
-```
+```http
 PATCH /purchases/purchase/receipt/{receipt_id}/cancel-approval?purchaseDate=1543810399
 ```
 #### Parameter
@@ -270,7 +273,7 @@ Name         |Type     |Description
 receipt_id   |string   |**필수**. 영수증 id
 purchaseDate |timestamp|**필수**. 구매한 날짜 [Unix Timestam](https://www.epochconverter.com)
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -297,7 +300,7 @@ HTTP/1.1 200 OK
 ***
 ### 사용자 정보 조회
 사용자의 정보를 조회한다.
-```
+```http
 GET /users
 ```
 #### Parameter
@@ -310,15 +313,15 @@ GET /users
 
 #### Example
 rfid가 `1234567890` 사용자를 조회하는 URL은 다음과 같다.
-```
+```http
 http://IP:PORT/api/caffe/users?rfid=e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24
 ```
 email이 `hong@digicap.com` 사용자를 조회하는 URL은 다음과 같다.
-```
+```http
 http://IP:PORT/api/caffe/users?email=hong@digicap.com
 ```
 #### Response Example
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -334,11 +337,11 @@ HTTP/1.1 200 OK
 
 ### 카테고리 목록 조회
 카페에서 제공하는 카테고리 목록을 조회한다.
-```
+```http
 GET /categories
 ```
 #### Response Example
-```json
+```http
 HTTP/1.1 200 OK
 
 [
@@ -364,12 +367,12 @@ HTTP/1.1 200 OK
 
 ### 일회용 구매목록 URI 생성 요청
 카페에서 제공하는 카테고리 목록을 조회한다.
-```
+```http
 POST /purchases/temporary
 ```
 #### Request Body
 > purchase_before < X < purchase_after
-```json
+```http
 Content-Type: application/json; charset=utf-8
 {
   "rfid": "SHA256(1111122222)",
@@ -378,7 +381,7 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -390,7 +393,7 @@ HTTP/1.1 200 OK
 
 ### 일회용 구매목록 URI를 이용한 내역 조회
 일회성 키를 이용하여 구매목록을 조회한다.
-```
+```http
 GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
 ```
 #### Parameter
@@ -398,7 +401,7 @@ GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
 ```
 
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -434,11 +437,11 @@ HTTP/1.1 200 OK
 
 ### 카테고리 삭제   
 카페에서 카테고리를 삭제한다.
-```
+```http
 DELETE /categories/{code}
 ```
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -452,18 +455,19 @@ HTTP/1.1 200 OK
 
 ### 카테고리 추가   
 카테고리를 추가한다.
-```
+```http
 POST /categories
 ```
 #### Request Body
-```json
+```http
 Content-Type: application/json; charset=utf-8
+
 {
   "name": "Coffee"
 }
 ```
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -477,11 +481,11 @@ HTTP/1.1 200 OK
 
 ### 메뉴 삭제   
 카페에서 제공하는 메뉴를 삭제한다.
-```
+```http
 DELETE /menus/{category}/{code}
 ```
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {}
@@ -491,12 +495,13 @@ HTTP/1.1 200 OK
 
 ### 메뉴 추가   
 카페에서 제공하는 메뉴를 추가한다.
-```
+```http
 POST /menus
 ```
 #### Request Body
-```json
+```http
 Content-Type: application/json; charset=utf-8
+
 {
   "category": 100,
   "name_kr": "에스프레소",
@@ -509,7 +514,7 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {
@@ -530,12 +535,13 @@ HTTP/1.1 200 OK
 
 ### 카테고리 수정   
 카페에서 제공하는 카테고리를 수정한다. 수정으로 삭제, 추가 기능을 제공하지 않는다. 만약 7개의 카테고리가 있는 상태에서 8개 혹은 6개로 수정은 불가능하다. 수정은 존재하는 카테고리의 "name", "order" 만 수정가능하다. order는 동일한 값을 설정할 수 없다.
-```
+```http
 PATCH /categories
 ```
 #### Request Body
-```json
+```http
 Content-Type: application/json; charset=utf-8
+
 [
   {
     "name": "Coffee",
@@ -555,7 +561,7 @@ Content-Type: application/json; charset=utf-8
 ]
 ```
 #### Response Body
-```json
+```httpj
 HTTP/1.1 200 OK
 
 {}
@@ -573,12 +579,13 @@ HTTP/1.1 200 OK
 > order는 동일한 값을 설정할 수 없다. 
 
 > 메뉴의 카테고리 이동 기능도 제공하지 않음.
-```
+```http
 PATCH /menus/{category}
 ```
 #### Request Body
-```json
+```http
 Content-Type: application/json; charset=utf-8
+
 [
   {
     "order": 0,
@@ -605,7 +612,7 @@ Content-Type: application/json; charset=utf-8
 ]
 ```
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 {}
@@ -616,7 +623,7 @@ HTTP/1.1 200 OK
 ### 누적 총액 요청
 > 사용자가 일정 기간 동안 구매한 총액, 할인된 금액 정보를 요청한다.
 
-```
+```http
 GET /purchases/purchase/rfid/e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24?purchaseBefore=1543372000&purchaseAfter=1543372880
 ```
 
@@ -629,7 +636,7 @@ GET /purchases/purchase/rfid/e8fcbceae80a396147347c3051a6cce0884e457e90929699d4d
 `purchaseAfter` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 
 #### Response Body
-```json
+```httpj
 HTTP/1.1 200 OK
 
 {
@@ -642,7 +649,7 @@ HTTP/1.1 200 OK
 ### 구매취소 목록 조회
 > 특정기간(before < X < after) 동안 구매취소요청 목록을 조회한다.
 
-```
+```http
 GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&company=digicap
 ```
 
@@ -657,8 +664,9 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&compa
 `company` | string | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
 
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
+
 [
     {
         "date": 1544437417,
@@ -697,7 +705,7 @@ HTTP/1.1 200 OK
 ### 사용자 구매 목록 조회
 > 특정기간(before < x after) 동안 특정 사용자의 구매 목록을 조회한다.
 
-```
+```http
 GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user_index=28
 ```
 
@@ -712,8 +720,9 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user
 `user_index` |int|**필수**. 사용자의 Record Index
 
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
+
 [
     {
         "date": 1544437417,
@@ -750,7 +759,7 @@ HTTP/1.1 200 OK
 ***
 ###  사용자의 상세 정산 조회
 > 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
-```
+```http
 GET /api/caffe/settlement/report?before=1543590000&after=1546268399&user_index=12
 ```
 
@@ -764,8 +773,9 @@ GET /api/caffe/settlement/report?before=1543590000&after=1546268399&user_index=1
 `user_index` |int|**필수**. 사용자의 Record Index
 
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
+
 {
     "name": "슈퍼맨",
     "total_price": 12500,
@@ -794,7 +804,7 @@ HTTP/1.1 200 OK
 ***
 ###  정산 목록 조회
 > 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
-```
+```http
 GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=digicap
 ```
 
@@ -808,7 +818,7 @@ GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=dig
 `company` | string | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
 
 #### Response Body
-```json
+```http
 HTTP/1.1 200 OK
 
 [
