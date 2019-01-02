@@ -165,7 +165,7 @@ Content-Type: application/json; charset=utf-8
 HTTP/1.1 200 OK
 
 {
-  "receipt_id": "000001",
+  "receipt_id": 7,
   "name": "홍길동",
   "company": "digicap",
   "date": "2018-11-12T14:30:20+0900"
@@ -670,7 +670,7 @@ HTTP/1.1 200 OK
 [
     {
         "date": 1544437417,
-        "receipt_id": "000001",
+        "receipt_id": 7,
         "name": "슈퍼맨",
         "menu_name_kr": "에스프레소",
         "price": 2500,
@@ -685,7 +685,7 @@ HTTP/1.1 200 OK
     },
     {
         "date": 1544437417,
-        "receipt_id": "000001",
+        "receipt_id": 7,
         "name": "슈퍼맨",
         "menu_name_kr": "인디안 차이라떼",
         "price": 3000,
@@ -726,7 +726,7 @@ HTTP/1.1 200 OK
 [
     {
         "date": 1544437417,
-        "receipt_id": "000001",
+        "receipt_id": 7,
         "name": "슈퍼맨",
         "menu_name_kr": "에스프레소",
         "price": 2500,
@@ -741,7 +741,7 @@ HTTP/1.1 200 OK
     },
     {
         "date": 1544437417,
-        "receipt_id": "000001",
+        "receipt_id": 7,
         "name": "슈퍼맨",
         "menu_name_kr": "인디안 차이라떼",
         "price": 3000,
@@ -785,7 +785,7 @@ HTTP/1.1 200 OK
     "purchases": [
         {
             "date": 1544437417,
-            "receipt_id": "000001",
+            "receipt_id": 7,
             "name": "아쿠아맨",
             "menu_name_kr": "에스프레소",
             "price": 2500,
