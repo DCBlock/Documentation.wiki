@@ -241,6 +241,8 @@ Content-Type: application/json; charset=utf-8
 HTTP/1.1 200 OK
 
 {
+  "receipt_id": 7,
+  "purchased_date": "2018-11-12T13:12:12+0900",
   "purchase_cancels": [
     {
       "category": 100,
