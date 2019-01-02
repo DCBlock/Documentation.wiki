@@ -227,7 +227,7 @@ PATCH /purchases/purchase/receipt/{receipt_id}/cancel
 #### Parameter
 Name       |Type   |Description
 -----------|-------|-----------------------------------
-receipt_id |string | **필수**. 영수증 id
+receipt_id |integer| **필수**. 영수증 id
 #### Request Body
 ```http
 Content-Type: application/json; charset=utf-8
@@ -270,7 +270,7 @@ PATCH /purchases/purchase/receipt/{receipt_id}/cancel-approval?purchaseDate=1543
 #### Parameter
 Name         |Type     |Description
 -------------|---------|-----------------------------------
-receipt_id   |string   |**필수**. 영수증 id
+receipt_id   |integer  |**필수**. 영수증 id
 purchaseDate |timestamp|**필수**. 구매한 날짜 [Unix Timestam](https://www.epochconverter.com)
 #### Response Body
 ```http
