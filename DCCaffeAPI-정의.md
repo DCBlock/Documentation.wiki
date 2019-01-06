@@ -1,4 +1,5 @@
 
+
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -58,6 +59,7 @@ reason|string|에러 이유
   * [사용자 구매 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B5%AC%EB%A7%A4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [정산 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [사용자의 상세 정산 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EC%83%81%EC%84%B8-%EC%A0%95%EC%82%B0-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [손님결제 정산 조회]()![](https://img.shields.io/badge/status-up-brightgreen.svg)
 * deprecated
   * ~[사용자 정보 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C)~
 
@@ -849,4 +851,86 @@ HTTP/1.1 200 OK
     "user_record_index": 28
   }
 ]
+```
+
+***
+###  손님결제 정산 금액 조회
+
+> 조회기간 동안 손님결제에 대한 정산을 금액을 조회한다. 손님결제 기능은 디지캡 직원만 사용 가능한 기능이다.
+
+```http
+GET /api/caffe/settlement/guests?before=1543590000&after=1546268399&user_index=12
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 조회 대상<= after
+
+**Name**        |**Type** |**Description**
+----------------|---------|---------------
+`before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`user_index`|integer|**옵션**. 조회대상의 user_record_index
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+  "total_price": 100000, // 손님결재된 총금액
+  "total_purchase_price": 90000, // 손님결재에서 구매된 금액
+  "total_cancel_price": 5000, // 손님결재에서 구매취소 요청된 금액
+  "total_canceled_price": 5000, // 손님결재에서 구매취소된 금액
+  "total_count": 132, // 손님결재된 총껀수
+  "total_purchase_count": 100, // 손님결재에서 구매된 껀수
+  "total_cancel_count": 30, // 손님결재에서 구매취소 요청된 껀수
+  "total_canceled_count": 2 // 손님결재에서 구매취소된 껀수
+}
+```
+
+***
+###  손님결제 정산 목록 조회
+
+> 조회기간 동안 손님결제에 대한 정산 목록을 조회한다. 손님결제 기능은 디지캡 직원만 사용 가능한 기능이다.
+
+```http
+GET /api/caffe/settlement/guests?before=1543590000&after=1546268399&page=1&size=10&user_index=10
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 조회 대상<= after
+
+**Name**        |**Type** |**Description**
+----------------|---------|---------------
+`before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`page`|integer|**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
+`size`|integer|**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
+`user_index`|integer|**옵션**. 조회대상의 user_record_index
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+  "total_count": 100,
+  "lists": [
+    {
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "아쿠아맨",
+      "menu_name_kr": "에스프레소",
+      "price": 2500,
+      "dc_price": 1000,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 1
+    }
+  ]
+}
 ```
