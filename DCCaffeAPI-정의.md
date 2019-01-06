@@ -1,5 +1,6 @@
 
 
+
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -663,7 +664,7 @@ HTTP/1.1 200 OK
 > 특정기간(before < X < after) 동안 구매취소요청 목록을 조회한다.
 
 ```http
-GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&company=digicap
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&company=digicap&size=10&page=1
 ```
 
 #### Parameter
@@ -673,45 +674,50 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&compa
 ----------------|---------|---------------
 `after`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `before` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`filter` |int|**필수**. 3:구매취소요청&구매취소완료
+`filter` |integer|**필수**. 3:구매취소요청&구매취소완료
 `company` | string | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
+`page`|integer|**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
+`size`|integer|**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
 HTTP/1.1 200 OK
 
-[
+{
+  "total_count": 100,
+  "lists": [
     {
-        "date": 1544437417,
-        "receipt_id": 7,
-        "name": "슈퍼맨",
-        "menu_name_kr": "에스프레소",
-        "price": 2500,
-        "dc_price": 0,
-        "type": "HOT",
-        "size": "REGULAR",
-        "count": 5,
-        "receipt_status": 1,
-        "purchase_date": 1544437313,
-        "cancel_date": 1544437417,
-        "purchase_type": 0
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "슈퍼맨",
+      "menu_name_kr": "에스프레소",
+      "price": 2500,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 0
     },
     {
-        "date": 1544437417,
-        "receipt_id": 7,
-        "name": "슈퍼맨",
-        "menu_name_kr": "인디안 차이라떼",
-        "price": 3000,
-        "dc_price": 0,
-        "type": "HOT",
-        "size": "REGULAR",
-        "count": 1,
-        "receipt_status": 1,
-        "purchase_date": 1544437313,
-        "cancel_date": 1544437417,
-        "purchase_type": 1
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "슈퍼맨",
+      "menu_name_kr": "인디안 차이라떼",
+      "price": 3000,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 1
     }
-]
+  ]
+}
 ```
 ***
 
@@ -719,7 +725,7 @@ HTTP/1.1 200 OK
 > 특정기간(before < x after) 동안 특정 사용자의 구매 목록을 조회한다.
 
 ```http
-GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user_index=28
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user_index=28&size=10&page=1
 ```
 
 #### Parameter
@@ -731,43 +737,48 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user
 `after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `filter` |int|**필수**. -1:전체
 `user_index` |int|**필수**. 사용자의 Record Index
+`page`|integer|**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
+`size`|integer|**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
 HTTP/1.1 200 OK
 
-[
+{
+  "total_count": 100,
+  "lists": [
     {
-        "date": 1544437417,
-        "receipt_id": 7,
-        "name": "슈퍼맨",
-        "menu_name_kr": "에스프레소",
-        "price": 2500,
-        "dc_price": 0,
-        "type": "HOT",
-        "size": "REGULAR",
-        "count": 5,
-        "receipt_status": 1,
-        "purchase_date": 1544437313,
-        "cancel_date": 1544437417,
-        "purchase_type": 0
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "슈퍼맨",
+      "menu_name_kr": "에스프레소",
+      "price": 2500,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 0
     },
     {
-        "date": 1544437417,
-        "receipt_id": 7,
-        "name": "슈퍼맨",
-        "menu_name_kr": "인디안 차이라떼",
-        "price": 3000,
-        "dc_price": 0,
-        "type": "HOT",
-        "size": "REGULAR",
-        "count": 1,
-        "receipt_status": 1,
-        "purchase_date": 1544437313,
-        "cancel_date": 1544437417,
-        "purchase_type": 1
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "슈퍼맨",
+      "menu_name_kr": "인디안 차이라떼",
+      "price": 3000,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 1
     }
-]
+  ]
+}
 ```
 ***
 ###  사용자의 상세 정산 조회
@@ -816,7 +827,7 @@ HTTP/1.1 200 OK
 ###  정산 목록 조회
 > 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
 ```http
-GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=digicap
+GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=digicap&size=10&page=1
 ```
 
 #### Parameter
@@ -827,31 +838,36 @@ GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=dig
 `before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `company` | string | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
+`page`|integer|**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
+`size`|integer|**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
 HTTP/1.1 200 OK
 
-[
-  {
-    "name": "서상호",
-    "company": "digicap",
-    "email": "shseo@digicaps.com",
-    "total_price": 12500,
-    "total_dc_price": 5000,
-    "billing_amount": 7500,
-    "user_record_index": 12
-  },
-  {
-    "name": "슈퍼맨",
-    "company": "digicap",
-    "email": "superman@digicaps.com",
-    "total_price": 10000,
-    "total_dc_price": 5000,
-    "billing_amount": 5000,
-    "user_record_index": 28
-  }
-]
+{
+  "total_count": 100,
+  "lists": [
+    {
+      "name": "서상호",
+      "company": "digicap",
+      "email": "shseo@digicaps.com",
+      "total_price": 12500,
+      "total_dc_price": 5000,
+      "billing_amount": 7500,
+      "user_record_index": 12
+    },
+    {
+      "name": "슈퍼맨",
+      "company": "digicap",
+      "email": "superman@digicaps.com",
+      "total_price": 10000,
+      "total_dc_price": 5000,
+      "billing_amount": 5000,
+      "user_record_index": 28
+    }
+  ]
+}
 ```
 
 ***
