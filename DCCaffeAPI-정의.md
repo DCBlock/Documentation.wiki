@@ -875,11 +875,11 @@ GET /api/caffe/settlement/guests?before=1543590000&after=1546268399&user_index=1
 #### Parameter
 > 날짜 조회 적용 예시: before <= 조회 대상<= after
 
-**Name**        |**Type** |**Description**
-----------------|---------|---------------
-`before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`user_index`|integer|**옵션**. 조회대상의 user_record_index
+**Name**    |**Type** |**Description**
+------------|---------|---------------
+`before`    |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`user_index`|integer  |**옵션**. 조회대상의 user_record_index
 
 #### Response Body
 ```http
@@ -887,6 +887,8 @@ HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 
 {
+  "name": "서상호", // user_index를 사용하지 않았다면 빈값("")
+  "email": "shseo@digicaps.com", // user_index를 사용하지 않았다면 빈값("")
   "total_price": 100000, // 손님결재된 총금액
   "total_purchase_price": 90000, // 손님결재에서 구매된 금액
   "total_cancel_price": 5000, // 손님결재에서 구매취소 요청된 금액
