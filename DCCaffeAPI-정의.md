@@ -836,36 +836,31 @@ GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=dig
 `before`  |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `after`   |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `company` |string   | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
-`page`    |integer  |**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
-`per_page`|integer  |**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
 HTTP/1.1 200 OK
 
-{
-  "total_count": 100,
-  "lists": [
-    {
-      "name": "서상호",
-      "company": "digicap",
-      "email": "shseo@digicaps.com",
-      "total_price": 12500,
-      "total_dc_price": 5000,
-      "billing_amount": 7500,
-      "user_record_index": 12
-    },
-    {
-      "name": "슈퍼맨",
-      "company": "digicap",
-      "email": "superman@digicaps.com",
-      "total_price": 10000,
-      "total_dc_price": 5000,
-      "billing_amount": 5000,
-      "user_record_index": 28
-    }
-  ]
-}
+[
+  {
+    "name": "서상호",
+    "company": "digicap",
+    "email": "shseo@digicaps.com",
+    "total_price": 12500,
+    "total_dc_price": 5000,
+    "billing_amount": 7500,
+    "user_record_index": 12
+  },
+  {
+    "name": "슈퍼맨",
+    "company": "digicap",
+    "email": "superman@digicaps.com",
+    "total_price": 10000,
+    "total_dc_price": 5000,
+    "billing_amount": 5000,
+    "user_record_index": 28
+  }
+]
 ```
 
 ***
