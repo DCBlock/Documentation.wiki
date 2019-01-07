@@ -916,8 +916,8 @@ GET /api/caffe/settlement/guests?before=1543590000&after=1546268399&page=1&per_p
 ------------|---------|---------------
 `before`    |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`page`      |integer  |**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
-`per_page`  |integer  |**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
+`page`      |integer  |**필수**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`  |integer  |**필수**. 한 페이지의 최대 레코드 수(10 ~ 50)
 `user_index`|integer  |**옵션**. 조회대상의 user_record_index
 
 #### Response Body
