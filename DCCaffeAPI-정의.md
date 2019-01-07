@@ -662,20 +662,20 @@ HTTP/1.1 200 OK
 > 특정기간(before < X < after) 동안 구매취소요청 목록을 조회한다.
 
 ```http
-GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&company=digicap&size=10&page=1
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&company=digicap&per_page=10&page=1
 ```
 
 #### Parameter
 > 날짜 조회 적용 예시: before <= 대상<= after
 
-**Name**        |**Type** |**Description**
-----------------|---------|---------------
-`after`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`before` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`filter` |integer|**필수**. 3:구매취소요청&구매취소완료
-`company` | string | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
-`page`|integer|**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
-`size`|integer|**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
+**Name**  |**Type** |**Description**
+----------|---------|---------------
+`after`   |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`before`  |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`filter`  |integer  |**필수**. 3:구매취소요청&구매취소완료
+`company` |string   | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
+`page`    |integer  |**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`|integer  |**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
@@ -723,20 +723,20 @@ HTTP/1.1 200 OK
 > 특정기간(before < x after) 동안 특정 사용자의 구매 목록을 조회한다.
 
 ```http
-GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user_index=28&size=10&page=1
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user_index=28&per_page=10&page=1
 ```
 
 #### Parameter
 > 날짜 조회 적용 예시: before <= 검색 대상<= after
 
-**Name**        |**Type** |**Description**
-----------------|---------|---------------
-`before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`filter` |int|**필수**. -1:전체
-`user_index` |int|**필수**. 사용자의 Record Index
-`page`|integer|**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
-`size`|integer|**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
+**Name**    |**Type** |**Description**
+------------|---------|---------------
+`before`    |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`filter`    |integer  |**필수**. -1:전체
+`user_index`|integer  |**필수**. 사용자의 Record Index
+`page`      |integer  |**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`  |integer  |**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
@@ -825,7 +825,7 @@ HTTP/1.1 200 OK
 ###  정산 목록 조회
 > 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
 ```http
-GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=digicap&per_page=10&page=1
+GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=digicap
 ```
 
 #### Parameter
