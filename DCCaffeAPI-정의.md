@@ -1,6 +1,4 @@
 
-
-
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -827,19 +825,19 @@ HTTP/1.1 200 OK
 ###  정산 목록 조회
 > 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
 ```http
-GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=digicap&size=10&page=1
+GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=digicap&per_page=10&page=1
 ```
 
 #### Parameter
 > 날짜 조회 적용 예시: before <= 조회 대상<= after
 
-**Name**        |**Type** |**Description**
-----------------|---------|---------------
-`before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`company` | string | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
-`page`|integer|**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
-`size`|integer|**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
+**Name**  |**Type** |**Description**
+----------|---------|---------------
+`before`  |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`   |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`company` |string   | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
+`page`    |integer  |**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`|integer  |**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
@@ -911,19 +909,19 @@ Content-Type: application/json;charset=UTF-8
 > 조회기간 동안 손님결제에 대한 정산 목록을 조회한다. 손님결제 기능은 디지캡 직원만 사용 가능한 기능이다.
 
 ```http
-GET /api/caffe/settlement/guests?before=1543590000&after=1546268399&page=1&size=10&user_index=10
+GET /api/caffe/settlement/guests?before=1543590000&after=1546268399&page=1&per_page=10&user_index=10
 ```
 
 #### Parameter
 > 날짜 조회 적용 예시: before <= 조회 대상<= after
 
-**Name**        |**Type** |**Description**
-----------------|---------|---------------
-`before`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`after` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`page`|integer|**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
-`size`|integer|**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
-`user_index`|integer|**옵션**. 조회대상의 user_record_index
+**Name**    |**Type** |**Description**
+------------|---------|---------------
+`before`    |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`page`      |integer  |**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`  |integer  |**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
+`user_index`|integer  |**옵션**. 조회대상의 user_record_index
 
 #### Response Body
 ```http
