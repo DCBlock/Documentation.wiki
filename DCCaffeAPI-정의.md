@@ -1,4 +1,3 @@
-
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
@@ -682,7 +681,7 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&compa
 HTTP/1.1 200 OK
 
 {
-  "total_count": 100,
+  "total_pages": 100,
   "lists": [
     {
       "date": 1544437417,
@@ -743,7 +742,7 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user
 HTTP/1.1 200 OK
 
 {
-  "total_count": 100,
+  "total_pages": 100,
   "lists": [
     {
       "date": 1544437417,
@@ -893,7 +892,7 @@ Content-Type: application/json;charset=UTF-8
   "total_purchase_price": 90000, // 손님결재에서 구매된 금액
   "total_cancel_price": 5000, // 손님결재에서 구매취소 요청된 금액
   "total_canceled_price": 5000, // 손님결재에서 구매취소된 금액
-  "total_count": 132, // 손님결재된 총껀수
+  "total_pages": 132, // 손님결재된 총껀수
   "total_purchase_count": 100, // 손님결재에서 구매된 껀수
   "total_cancel_count": 30, // 손님결재에서 구매취소 요청된 껀수
   "total_canceled_count": 2 // 손님결재에서 구매취소된 껀수
@@ -926,7 +925,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 
 {
-  "total_count": 100,
+  "total_pages": 100,
   "lists": [
     {
       "date": 1544437417,
