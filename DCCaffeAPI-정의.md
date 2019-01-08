@@ -673,8 +673,8 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&compa
 `before`  |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `filter`  |integer  |**필수**. 3:구매취소요청&구매취소완료
 `company` |string   | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
-`page`    |integer  |**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
-`per_page`|integer  |**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
+`page`    |integer  |**필수**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`|integer  |**필수**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
@@ -734,8 +734,8 @@ GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user
 `after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
 `filter`    |integer  |**필수**. -1:전체
 `user_index`|integer  |**필수**. 사용자의 Record Index
-`page`      |integer  |**선택(기본: 1)**. 출력하려는 페이지 번호. 1부터 사용 가능
-`per_page`  |integer  |**선택(기본: 10)**. 한 페이지의 최대 레코드 수(10 ~ 50)
+`page`      |integer  |**필수**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`  |integer  |**필수**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
@@ -892,7 +892,7 @@ Content-Type: application/json;charset=UTF-8
   "total_purchase_price": 90000, // 손님결재에서 구매된 금액
   "total_cancel_price": 5000, // 손님결재에서 구매취소 요청된 금액
   "total_canceled_price": 5000, // 손님결재에서 구매취소된 금액
-  "total_pages": 132, // 손님결재된 총껀수
+  "total_count": 132, // 손님결재된 총껀수
   "total_purchase_count": 100, // 손님결재에서 구매된 껀수
   "total_cancel_count": 30, // 손님결재에서 구매취소 요청된 껀수
   "total_canceled_count": 2 // 손님결재에서 구매취소된 껀수
