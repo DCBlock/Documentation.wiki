@@ -787,11 +787,13 @@ GET /api/caffe/settlement/report?before=1543590000&after=1546268399&user_index=1
 #### Parameter
 > 날짜 조회 적용 예시: before <= 조회 대상<= after
 
-**Name**     |**Type** |**Description**
--------------|---------|---------------
-`before`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`after`      |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
-`user_index` |int      |**필수**. 사용자의 Record Index
+**Name**    |**Type** |**Description**
+------------|---------|---------------
+`before`    |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`user_index`|int      |**필수**. 사용자의 Record Index
+`page`      |integer  |**필수**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`  |integer  |**필수**. 한 페이지의 최대 레코드 수(10 ~ 50)
 
 #### Response Body
 ```http
@@ -801,6 +803,7 @@ HTTP/1.1 200 OK
     "name": "슈퍼맨",
     "total_price": 12500,
     "total_dc_price": 5000,
+    "total_pages": 10,
     "purchases": [
         {
             "date": 1544437417,
