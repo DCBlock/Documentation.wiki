@@ -518,10 +518,13 @@ Content-Type: application/json; charset=utf-8
   "name_kr": "에스프레소",
   "name_en": "espreso",
   "price": 2500,
-  "dc_digicap": 0,
-  "dc_covision": 0,
   "type": "HOT",
   "size": "REGULAR",
+  "event_name": "",
+  "discounts": {
+    "digicap": 2000,
+    "covision": 0
+  }
 }
 ```
 #### Response Body
@@ -529,16 +532,22 @@ Content-Type: application/json; charset=utf-8
 HTTP/1.1 200 OK
 
 {
-  "category": 100,
-  "code": 24,
-  "order": 9,
-  "name_kr": "에스프레소",
-  "name_en": "espreso",
-  "price": 2500,
-  "dc_digicap": 0,
-  "dc_covision": 0,
-  "type": "HOT",
-  "size": "REGULAR",
+    "category": 600,
+    "code": 40,
+    "order": 2,
+    "name_en": "taro",
+    "name_kr": "타로",
+    "price": 3300,
+    "dc_digicap": -1,
+    "dc_covision": -1,
+    "opt_size": 0,
+    "opt_type": 1,
+    "event_name": "",
+    "index": 79,
+    "discounts": {
+        "digicap": 2000,
+        "covision": 0
+    }
 }
 ```
 
