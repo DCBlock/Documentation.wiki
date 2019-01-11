@@ -596,7 +596,7 @@ HTTP/1.1 200 OK
 
 > 특정 카테고리에 속한 모든 메뉴를 한번에 처리한다. 
 
-> 수정 기능은 기존의 메뉴에서 "name_en", "name_kr", "price", "dc_digicap", "dc_covision", "order", "opt_size", "opt_type" 만 수정가능하다. 
+> 수정 기능은 기존의 메뉴에서 "name_en", "name_kr", "price", "order", "opt_size", "opt_type", "discounts" 만 수정가능하다. 
 
 > order는 동일한 값을 설정할 수 없다. 
 
@@ -615,10 +615,13 @@ Content-Type: application/json; charset=utf-8
     "name_en": "americano",
     "name_kr": "아메리카노",
     "price": 2500,
-    "dc_digicap": 1500,
-    "dc_covision": 0,
     "type": "HOT",
     "size": "REGULAR",
+    "event_name": "",
+    "discounts": {
+      "digicap": 1500,
+      "covision": 0
+    }
   },
   {
     "order": 1,
@@ -626,10 +629,13 @@ Content-Type: application/json; charset=utf-8
     "name_en": "americano latte",
     "name_kr": "아메리카노 라떼",
     "price": 3500,
-    "dc_digicap": 1500,
-    "dc_covision": 0,
     "type": "HOT",
     "size": "REGULAR",
+    "event_name": "",
+    "discounts": {
+      "digicap": 1500,
+      "covision": 0
+    }
   }
 ]
 ```
