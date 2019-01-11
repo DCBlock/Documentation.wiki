@@ -86,11 +86,13 @@ HTTP/1.1 200 OK
       "name_en": "americano",
       "name_kr": "아메리카노",
       "price": 2500,
-      "dc_digicap": 1500,
-      "dc_covision": 0,
       "type": "HOT",
       "size": "REGULAR",
-      "event_name": ""
+      "event_name": "",
+      "discounts": {
+        "digicap": 1000,
+        "covision": 0
+      }
     },
     {
       "category": 100,
@@ -98,11 +100,13 @@ HTTP/1.1 200 OK
       "name_en": "latte",
       "name_kr": "라떼",
       "price": 2500,
-      "dc_digicap": 1500,
-      "dc_covision": 0,
       "type": "HOT",
       "size": "REGULAR",
-      "event_name": ""      
+      "event_name": "",
+      "discounts": {
+        "digicap": 1000,
+        "covision": 0
+      }      
     }
   ],
   "Tea": [
@@ -112,11 +116,10 @@ HTTP/1.1 200 OK
       "name_en": "Green Tea",
       "name_kr": "녹차",
       "price": 2500,
-      "dc_digicap": 1500,
-      "dc_covision": 0,
       "type": "HOT",
       "size": "REGULAR",
-      "event_name": ""      
+      "event_name": "",
+      "discounts": {}      
     },
     {
       "category": 100,
@@ -124,11 +127,10 @@ HTTP/1.1 200 OK
       "name_en": "Luisbos",
       "name_kr": "루이보스",
       "price": 2500,
-      "dc_digicap": 1500,
-      "dc_covision": 0,
       "type": "HOT",
       "size": "REGULAR",
-      "event_name": ""      
+      "event_name": "",
+      "discounts": {}      
     }
   ]
 }
