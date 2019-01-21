@@ -157,14 +157,20 @@ Content-Type: application/json;charset=UTF-8
 ```
 ### 관리자 목록
 ```
-GET /api/admin
+GET /api/admin/page/{paging}
 ```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+paging |integer | 페이징 처리(10개씩 묶음 1,2,3 ...)
+
 #### Response Body
 ```json
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 {
-    "Admin": [
+    "total_pages" : 2,
+    "lists": [
         {
             "index": 1,
             "id": "admin",
@@ -273,7 +279,24 @@ Content-Type: application/json;charset=UTF-8
   "reason": "success"
 }
 ```
+#### Response Body(Error Case)
+```json
 ### 회원정보
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+{
+  "code": -100,
+  "reason": "EMAIL OR RFID VALUE IS NULL"
+}
+```
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+{
+  "code": -200,
+  "reason": "EMAIL OR RFID VALUE IS EXIST"
+}
 ```
 GET /api/users?rfid={rfid} or email={email}
 ```
@@ -311,7 +334,8 @@ paging |integer | 페이징 처리(10개씩 묶음 1,2,3 ...)
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 {
-    "Users": [
+    "total_pages" : 2,
+    "lists": [
         {
             "index": 0,
             "email": "hong@digicaps.com",
