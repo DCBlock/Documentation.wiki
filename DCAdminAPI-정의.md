@@ -281,8 +281,6 @@ Content-Type: application/json;charset=UTF-8
 ```
 #### Response Body(Error Case)
 ```json
-### 회원정보
-```json
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 {
@@ -297,6 +295,8 @@ Content-Type: application/json;charset=UTF-8
   "code": -200,
   "reason": "EMAIL OR RFID VALUE IS EXIST"
 }
+```
+### 회원정보
 ```
 GET /api/users?rfid={rfid} or email={email}
 ```
