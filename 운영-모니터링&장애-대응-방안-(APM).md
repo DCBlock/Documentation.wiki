@@ -1,5 +1,7 @@
 # Application Performance Monitoring(APM) and System Monitoring
 
+on-host application의 성능 matrix 모니터링 (request/sec, response latency, resquest-response statistics 등)의 어플리케이션의 성능과 관련한 실시간 모니터링과 장애 대응 경보(alert)가 가능한 시스템
+
 ## Overview
 * WAS 성능 모니터링
 * Micro Architecture로 분산된 서버들간의 트랙젝션 추적 가능
