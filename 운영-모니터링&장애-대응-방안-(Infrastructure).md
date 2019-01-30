@@ -2,7 +2,7 @@
 Grafana Dashboard를 사용하면 다양한 로깅 데이터 소스를 통합하여 모니터링 가능하고,
 Prometheus, sensu, zabbix 같은 모니터링 시스템과 연동하여 Grafana Dashboard에 통합 모니터링이 가능한 것이 장점이라 생각한다.
 
-이것은 Prometheus를 사용하기 위한 것인가 Grafana를 사용하기 위한 것인가?
+<U>이것은 Prometheus를 사용하기 위한 것인가 Grafana를 사용하기 위한 것인가?</U>
 
 [Grafana Datasource Plugin](https://grafana.com/plugins?type=datasource)
 - CloudWatch
