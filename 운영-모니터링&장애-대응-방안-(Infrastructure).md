@@ -1,6 +1,39 @@
+# Infrastructure Monitoring
 infra(server, network), on-host services(mysql, postgresql, nginx, apache 등)의 상태 변화를 모니터링하고, 장애시 경보가 가능한 시스템
 
+## Prometheus vs Graphite [[참고](https://logz.io/blog/prometheus-vs-graphite/)]
+
+(비교하는 두가지 솔루션 = 시계열 데이터 저장을 위한 Database + 데이터 시각화 도구)
+
+Prometheus and Graphite are open-source monitoring tools used to store and graph time series data. 
+Prometheus is a “time series DBMS and monitoring system,” while Graphite is a simpler “data logging and graphing tool for time series data.” 
+
+|Feature|Prometheus|Graphite|
+|-|-|-|
+|What it is|Fully integrated time series DBMS and monitoring system|Time series data logging and graphing tool|
+|What it does|Scraping, storing, querying, graphing, and alerting based on time series data. Provides API endpoints for the data it holds|Stores numeric time series data and provides graphs of that data|
+|Implemented in|Go|Python|
+|Data types handled|Numeric|Numeric|
+|Year released|2012|2006|
+|Website|prometheus.io|github.com/­graphite-project/­graphite-web|
+|Technical documentation|prometheus.io/docs|graphite.readthedocs.io|
+|APIs and access methods|RESTful HTTP and JSON|HTTP API Sockets|
+|XML support?|Yes (can be imported)|No|
+|Server Operating Systems|Linux, Windows|Linux, Unix|
+|Supported programming languages|.NET, C++, Go, Haskell, Java, JavaScript (Node.js), Python, Ruby|JavaScript (Node.js), Python, (although you can push metrics to it from virtually any language)|
+|Partitioning supported?|Yes, sharding|Yes, via consistent hashing|
+|Replication supported?|Yes, by federation|Not by default, but tools exist to support clustering|
+|Data collection|Active or pull (configurable)|Passive or push|
+
+## Grafana, Kibana, Graphite, Elasticsearch
+Grafana::Graphite에 저장된 시계열 데이터를 시각화하는 도구
+
+Kibana::elasticsearch에 저장된 데이터를 시각화 하는 도구
+
+<U> ElasticSearch의 대시보드 툴로 유명한 Kibana 라는 프로젝트가 있습니다만, Grafana는 이 Kibana에서 영감을 받아 만들어진 Graphite판 Kibana라고 이해하시면 좀 더 쉽습니다.</U>
+
 # Grafana Dashboard + Prometheus Data Source
+
 Grafana Dashboard를 사용하면 다양한 로깅 데이터 소스를 통합하여 모니터링 가능하고,
 Prometheus, sensu, zabbix 같은 모니터링 시스템과 연동하여 Grafana Dashboard에 통합 모니터링이 가능한 것이 장점이라 생각한다.
 
