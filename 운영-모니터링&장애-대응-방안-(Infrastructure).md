@@ -29,6 +29,8 @@ Prometheus scrapes metrics from instrumented jobs, either directly or via an int
 ![3](https://i.imgur.com/gvP4v5M.png)
 
 ## Prometheus vs Zabbix](https://stackshare.io/stackups/prometheus-vs-zabbix)
+(많은 사람들이 선택한 이유?)
+
 * Easy to setup
 * Easy to extend
 * Powerful easy to use monitoring
@@ -52,5 +54,7 @@ Icinga 2 has a well-designed distributed monitoring scheme. Only pitfall I found
 
 IcingaWeb2 seems like a decent UI with a lot of extension modules for a lot of purposes. From what I’ve seen, it looks most extendable and flexible, yet has all the features you could expect from a monitoring system UI out of the box.
 
-## Drawbacks (설치가 복잡하고, Icinga의 모니터링 관점의 이해가 어렵다?)
+## Drawbacks 
+(설치가 복잡하고, Icinga의 모니터링 관점의 이해가 어렵다?)
+
 The only drawback I’ve found so far is a complexity of initial setup. It’s not that easy to understand the Icinga point of view on monitoring if you’re used to having something different like Zabbix.
