@@ -88,6 +88,6 @@ Icinga 2 has a well-designed distributed monitoring scheme. Only pitfall I found
 IcingaWeb2 seems like a decent UI with a lot of extension modules for a lot of purposes. From what I’ve seen, it looks most extendable and flexible, yet has all the features you could expect from a monitoring system UI out of the box.
 
 ## Drawbacks 
-(설치가 복잡하고, Icinga의 모니터링 관점의 이해가 어렵다?)
+(유일한 단점은 설치가 복잡하고 어렵다)
 
 The only drawback I’ve found so far is a complexity of initial setup. It’s not that easy to understand the Icinga point of view on monitoring if you’re used to having something different like Zabbix.
