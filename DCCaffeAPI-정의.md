@@ -399,8 +399,8 @@ HTTP/1.1 200 OK
 ### 일회용 구매목록 URI를 이용한 내역 조회
 일회성 키를 이용하여 구매목록을 조회한다.
 ```http
-GET /purchases/temporary/{onetime_uri_id}
-GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
+GET /purchases/temporary/{onetime_id}
+EX) GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
 ```
 #### Parameter
 ```
