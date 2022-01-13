@@ -799,7 +799,7 @@ HTTP/1.1 200 OK
 ###  사용자의 상세 정산 조회
 > 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
 ```http
-GET /api/caffe/settlement/report?before=1543590000&after=1546268399&user_index=12
+GET /settlement/report?before=1543590000&after=1546268399&user_index=12
 ```
 
 #### Parameter
