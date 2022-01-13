@@ -845,7 +845,7 @@ HTTP/1.1 200 OK
 ###  정산 목록 조회
 > 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
 ```http
-GET /api/caffe/settlement/reports?before=1543590000&after=1546268399&company=digicap
+GET /settlement/reports?before=1543590000&after=1546268399&company=digicap
 ```
 
 #### Parameter
@@ -889,7 +889,7 @@ HTTP/1.1 200 OK
 > 조회기간 동안 손님결제에 대한 정산을 금액을 조회한다. 손님결제 기능은 디지캡 직원만 사용 가능한 기능이다.
 
 ```http
-GET /api/caffe/settlement/guests/amount?before=1543590000&after=1546268399&user_index=12
+GET /settlement/guests/amount?before=1543590000&after=1546268399&user_index=12
 ```
 
 #### Parameter
@@ -926,7 +926,7 @@ Content-Type: application/json;charset=UTF-8
 > 조회기간 동안 손님결제에 대한 정산 목록을 조회한다. 손님결제 기능은 디지캡 직원만 사용 가능한 기능이다.
 
 ```http
-GET /api/caffe/settlement/guests?before=1543590000&after=1546268399&page=1&per_page=10&user_index=10
+GET /settlement/guests?before=1543590000&after=1546268399&page=1&per_page=10&user_index=10
 ```
 
 #### Parameter
