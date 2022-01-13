@@ -94,7 +94,7 @@ POST /api/validation
 #### Request Header
 Name       |Type   |Description
 -----------|-------|-----------------------------------
-Authorization |string | JWT Header(Bearer eyjb...(Token))
+Authorization |string | Bearer {JWT Token}
 
 #### Response Body
 ```json
