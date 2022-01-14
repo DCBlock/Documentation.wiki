@@ -401,7 +401,7 @@ Content-Type: application/json;charset=UTF-8
 ```
 ### 회원정보 삭제
 ```
-POST /api/users/{index}
+DELETE /api/users/{index}
 ```
 #### Parameter
 Name       |Type   |Description
